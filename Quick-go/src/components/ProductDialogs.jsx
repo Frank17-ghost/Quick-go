@@ -13,49 +13,76 @@ export function ProductDialogs() {
           <div id="pbody" />
         </div>
       </dialog>
-      <dialog id="cdlg">
-        <div className="fm">
-          <h2>Your cart</h2>
-          <div id="cl" />
-          <div className="srow tot" id="ct" />
-          <div className="acts">
-            <button className="btn ghost" id="cx" type="button">Keep shopping</button>
-            <button className="btn" id="tocheckout" type="button">Checkout</button>
+      <dialog id="cdlg" className="cart-dialog" aria-labelledby="cart-title">
+        <div className="fm cart-panel">
+          <header className="cart-header">
+            <div>
+              <p className="eyebrow">QUICK GO ORDER</p>
+              <h2 id="cart-title">Your cart</h2>
+              <p className="cart-subtitle"><span id="cart-item-count">0 items</span> · Review your picks before checkout</p>
+            </div>
+          </header>
+          <div className="cart-layout">
+            <div id="cl" className="cart-items" aria-live="polite" />
+            <aside className="cart-order-summary" aria-label="Order summary">
+              <h3>Order summary</h3>
+              <div className="srow tot" id="ct" />
+              <p className="cart-shipping-note">Delivery options and final total are confirmed at checkout.</p>
+            </aside>
           </div>
+          <div className="acts cart-actions">
+            <button className="btn ghost" id="cx" type="button">Continue shopping</button>
+            <button className="btn" id="tocheckout" type="button">Continue to checkout</button>
+          </div>
+          <p className="cart-footnote">Secure checkout · No payment is taken in this demo</p>
         </div>
       </dialog>
-      <dialog id="kdlg">
-        <form className="fm" id="kf">
-          <h2>Checkout</h2>
-          <label>Full name<input name="nm" required maxLength="60" autoComplete="name" /></label>
-          <div className="row">
-            <label>Phone<input name="ph" type="tel" required autoComplete="tel" /></label>
-            <label>Email<input name="em" type="email" required autoComplete="email" /></label>
+      <dialog id="kdlg" className="checkout-dialog" aria-labelledby="checkout-title">
+        <form className="fm checkout-form" id="kf">
+          <header className="checkout-header">
+            <p className="eyebrow">QUICK GO ORDER</p>
+            <h2 id="checkout-title">Delivery details</h2>
+            <p className="cart-subtitle">A few details and your order will be ready.</p>
+            <div className="checkout-progress" aria-label="Checkout step 1 of 2"><span className="active" /> <span /> <small>Delivery &amp; payment</small></div>
+          </header>
+          <div className="checkout-fields">
+            <h3>Contact information</h3>
+            <label>Full name<input name="nm" required maxLength="60" autoComplete="name" /></label>
+            <div className="row">
+              <label>Phone<input name="ph" type="tel" required autoComplete="tel" /></label>
+              <label>Email<input name="em" type="email" required autoComplete="email" /></label>
+            </div>
+            <h3>Delivery address</h3>
+            <label>Street address<input name="ad" required maxLength="120" autoComplete="street-address" placeholder="House number and street" /></label>
+            <label>City<input name="ci" required maxLength="40" autoComplete="address-level2" /></label>
+            <h3>Delivery &amp; payment</h3>
+            <div className="row">
+              <label>Delivery option
+                <select name="dl">
+                  <option value="s">Standard · $1.99 · ~45 min</option>
+                  <option value="x">Express · $3.99 · ~20 min</option>
+                </select>
+              </label>
+              <label>Payment method
+                <select name="py">
+                  <option>Mobile money</option>
+                  <option>Cash on delivery</option>
+                  <option>Card (link sent after order)</option>
+                </select>
+              </label>
+            </div>
+            <label>Promo code<input name="pc" maxLength="20" placeholder="Enter code" /></label>
           </div>
-          <label>Delivery address<input name="ad" required maxLength="120" autoComplete="street-address" /></label>
-          <label>City<input name="ci" required maxLength="40" autoComplete="address-level2" /></label>
-          <div className="row">
-            <label>Delivery
-              <select name="dl">
-                <option value="s">Standard · $1.99 · ~45 min</option>
-                <option value="x">Express · $3.99 · ~20 min</option>
-              </select>
-            </label>
-            <label>Payment
-              <select name="py">
-                <option>Mobile money</option>
-                <option>Cash on delivery</option>
-                <option>Card (link sent after order)</option>
-              </select>
-            </label>
-          </div>
-          <label>Promo code<input name="pc" maxLength="20" placeholder="QUICKGO" /></label>
-          <div id="ksum" />
-          <div className="acts">
-            <button className="btn ghost" id="kx" type="button">Back</button>
+          <aside className="checkout-summary" aria-label="Order total">
+            <h3>Order summary</h3>
+            <div id="ksum" />
+            <p className="cart-shipping-note">Your order total updates when you change delivery or apply a promo code.</p>
+          </aside>
+          <div className="acts checkout-actions">
+            <button className="btn ghost" id="kx" type="button">Back to cart</button>
             <button className="btn" type="submit">Place order</button>
           </div>
-          <p className="note">Demo checkout: no payment is taken and sellers are not notified yet.</p>
+          <p className="note checkout-note">Demo checkout: no payment is taken and sellers are not notified yet.</p>
         </form>
         <div className="fm" id="kdone" hidden>
           <h2>Thank you!</h2>

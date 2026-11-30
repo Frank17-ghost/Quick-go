@@ -172,14 +172,14 @@ saveCart();closeD(pdlg);if(buy)openCheckout();else openCart()}
 function openCart(){renderCart();showD(cdlg)}
 function subtotal(){return cart.reduce(function(s,x){var p=byId(x.id);return s+(p?(num(p.p)||0)*x.q:0)},0)}
 function renderCart(){cart=cart.filter(function(x){return byId(x.id)});var cl=document.getElementById('cl'),cnt=0;cl.innerHTML='';
-cart.forEach(function(x,k){var p=byId(x.id),u=num(p.p)||0;cnt+=x.q;var r=el('div','crow'),g=new Image();g.src=p.i;g.alt='';r.appendChild(g);
-var m=el('div','cm');m.appendChild(el('b',null,p.n));m.appendChild(el('small',null,[p.co,x.sz,x.cl].filter(Boolean).join(' · ')));
-var qc=el('div','qty');function qb(t,fn){var e=el('button',null,t);e.type='button';e.onclick=fn;qc.appendChild(e)}
-qb('-',function(){x.q--;if(x.q<1)cart.splice(k,1);saveCart()});qc.appendChild(el('span',null,x.q));qb('+',function(){x.q++;saveCart()});m.appendChild(qc);r.appendChild(m);
-var rt=el('div','rt',money(u*x.q)),rm=el('button','del','Remove');rm.onclick=function(){cart.splice(k,1);saveCart()};rt.appendChild(rm);r.appendChild(rt);cl.appendChild(r)});
-if(!cart.length)cl.appendChild(el('div','empty','Your cart is empty.'));
-document.getElementById('ct').innerHTML='';if(cart.length){document.getElementById('ct').appendChild(el('span',null,'Subtotal'));document.getElementById('ct').appendChild(el('span',null,money(subtotal())))}
-document.getElementById('cc').textContent=cnt;document.getElementById('tocheckout').disabled=!cart.length}
+cart.forEach(function(x,k){var p=byId(x.id),u=num(p.p)||0;cnt+=x.q;var r=el('article','cart-item'),g=new Image();g.src=p.i;g.alt='';g.loading='lazy';r.appendChild(g);
+var m=el('div','cm');m.appendChild(el('b',null,p.n));m.appendChild(el('small',null,[p.co,x.sz,x.cl].filter(Boolean).join(' · ')||'Everyday essential'));
+var qc=el('div','qty');function qb(t,label,fn){var e=el('button',null,t);e.type='button';e.setAttribute('aria-label',label+' '+p.n);e.onclick=fn;qc.appendChild(e)}
+qb('−','Decrease quantity for',function(){x.q--;if(x.q<1)cart.splice(k,1);saveCart()});var quantity=el('span',null,x.q);quantity.setAttribute('aria-label','Quantity');qc.appendChild(quantity);qb('+','Increase quantity for',function(){x.q++;saveCart()});m.appendChild(qc);r.appendChild(m);
+var rt=el('div','rt',money(u*x.q)),rm=el('button','cart-remove','Remove');rm.type='button';rm.setAttribute('aria-label','Remove '+p.n+' from cart');rm.onclick=function(){cart.splice(k,1);saveCart()};rt.appendChild(rm);r.appendChild(rt);cl.appendChild(r)});
+if(!cart.length){var empty=el('div','cart-empty');empty.appendChild(el('span','cart-empty-mark','Q'));empty.appendChild(el('b',null,'Your cart is waiting'));empty.appendChild(el('p',null,'Explore the marketplace and add something you love.'));cl.appendChild(empty)}
+var summary=document.getElementById('ct');summary.innerHTML='';if(cart.length){summary.appendChild(el('span',null,'Subtotal'));summary.appendChild(el('span',null,money(subtotal())))}
+document.getElementById('cc').textContent=cnt;document.getElementById('cart-item-count').textContent=cnt+' '+(cnt===1?'item':'items');document.getElementById('tocheckout').disabled=!cart.length}
 document.getElementById('cartbtn').onclick=openCart;document.getElementById('cx').onclick=function(){closeD(cdlg)};document.getElementById('tocheckout').onclick=openCheckout;
 /* checkout */
 function totals(){var f=kf.elements,sub=subtotal(),fee=f.dl.value==='x'?3.99:1.99,disc=f.pc.value.trim().toUpperCase()==='QUICKGO'?fee:0;return{sub:sub,fee:fee,disc:disc,tot:sub+fee-disc}}
