@@ -1,0 +1,876 @@
+@reference "tailwindcss";
+
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  @apply box-border;
+}
+
+body {
+  @apply m-0 overflow-x-clip bg-white font-sans text-[#1f1a17];
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  @apply max-w-full;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.site-header {
+  top: env(safe-area-inset-top, 0px);
+}
+
+.header-wrap {
+  @apply max-w-[1240px];
+}
+
+.site-nav {
+  @apply gap-3;
+}
+
+.logo {
+  @apply shrink-0 font-extrabold tracking-[-0.5px];
+  font-size: 22px;
+}
+
+.links {
+  @apply shrink-0 items-center gap-[22px] whitespace-nowrap text-[15px] text-[#6b625b];
+}
+
+.links a,
+.lnk2 {
+  @apply whitespace-nowrap leading-none;
+}
+
+.lnk2 {
+  @apply cursor-pointer border-0 bg-transparent p-0 text-inherit;
+}
+
+.lnk2:hover,
+.ft2 a:hover,
+.lnk:hover {
+  @apply text-[#ff5a1f];
+}
+
+.hacts {
+  @apply shrink-0 gap-2;
+}
+
+.grp {
+  @apply flex items-center gap-2;
+}
+
+.btn {
+  @apply inline-flex cursor-pointer items-center justify-center rounded-full border-0 bg-[#ff5a1f] px-[22px] py-3 text-[15px] font-semibold text-white;
+}
+
+.btn.ghost {
+  @apply border border-[#e8e8e8] bg-transparent text-[#1f1a17];
+}
+
+.btn.sm {
+  @apply px-4 py-2 text-sm;
+}
+
+.btn:hover {
+  @apply brightness-95;
+}
+
+.btn:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.who {
+  @apply max-w-[140px] overflow-hidden text-ellipsis whitespace-nowrap text-sm text-[#6b625b];
+}
+
+.who,
+.an {
+  flex-shrink: 0;
+}
+
+.menu {
+  @apply absolute right-0 top-[calc(100%+8px)] z-20 grid min-w-[230px] gap-0.5 rounded-2xl border border-[#e8e8e8] bg-white p-2 shadow-[0_12px_30px_rgba(0,0,0,0.14)];
+}
+
+.links .menu {
+  @apply right-auto left-0;
+}
+
+.menu button {
+  @apply block w-full cursor-pointer rounded-[10px] border-0 bg-transparent px-3 py-[9px] text-left text-[#1f1a17];
+}
+
+.menu button:hover,
+.sug button:hover {
+  @apply bg-[#faf7f5];
+}
+
+.menu .mh {
+  @apply mb-1 grid border-b border-[#e8e8e8] px-3 py-2;
+}
+
+.menu .mh small {
+  @apply text-[#6b625b];
+}
+
+.sug {
+  @apply absolute left-0 top-[calc(100%+6px)] z-20 w-80 overflow-hidden rounded-2xl border border-[#e8e8e8] bg-white shadow-[0_12px_30px_rgba(0,0,0,0.14)];
+}
+
+.sug button {
+  @apply flex w-full cursor-pointer items-center gap-2.5 border-0 bg-transparent px-3 py-2 text-left text-[#1f1a17];
+}
+
+.sug img {
+  @apply h-9 w-9 object-contain;
+}
+
+.sug small {
+  @apply block text-[#6b625b];
+}
+
+.av {
+  @apply flex cursor-pointer items-center gap-2 rounded-full border border-[#e8e8e8] bg-transparent py-[3px] pl-[3px] pr-3 text-sm text-[#1f1a17];
+}
+
+.ini {
+  @apply grid h-[30px] w-[30px] place-items-center rounded-full bg-[#ff5a1f] text-[13px] font-bold text-white;
+}
+
+.burger {
+  @apply hidden h-10 w-10 cursor-pointer rounded-xl border border-[#e8e8e8] bg-transparent text-xl text-[#1f1a17];
+}
+
+.mpanel {
+  @apply grid gap-2.5 border-t border-[#e8e8e8] px-5 pb-4 pt-3;
+}
+
+.mpanel a {
+  @apply py-1.5 text-[#1f1a17];
+}
+
+.hq,
+.qin {
+  @apply rounded-full border border-[#e8e8e8] bg-white px-3.5 py-2 text-sm text-[#1f1a17] outline-none;
+}
+
+.hq {
+  @apply w-[150px];
+}
+
+.qin {
+  @apply w-full py-2.5;
+}
+
+.catbar {
+  @apply flex gap-2 overflow-x-auto py-2;
+}
+
+.catbar button {
+  @apply flex-none cursor-pointer rounded-full border border-[#e8e8e8] bg-white px-3.5 py-[5px] text-sm text-[#1f1a17];
+}
+
+.catbar button.on {
+  @apply border-[#ff5a1f] bg-[#ff5a1f] text-white;
+}
+
+#cartbtn b {
+  @apply ml-1 rounded-full bg-[#ff5a1f] px-[7px] text-xs text-white;
+}
+
+.promo {
+  @apply bg-[#ff5a1f] text-white;
+}
+
+.wrap {
+  @apply mx-auto w-full max-w-[1080px] px-5;
+}
+
+.hero {
+  @apply grid grid-cols-1 items-center gap-10 py-8;
+}
+
+h1 {
+  @apply mb-4 text-[clamp(34px,6vw,56px)] font-extrabold leading-[1.08] tracking-[-1.5px];
+}
+
+.lead {
+  @apply mb-6 max-w-[480px] text-lg text-[#6b625b];
+}
+
+.track {
+  @apply flex max-w-[460px] gap-2 rounded-full border border-[#e8e8e8] bg-white p-1.5;
+}
+
+.track input {
+  @apply min-w-0 flex-1 border-0 bg-transparent px-3.5 text-[15px] text-[#1f1a17] outline-none;
+}
+
+.stats {
+  @apply mt-7 flex flex-wrap gap-7 text-sm text-[#6b625b];
+}
+
+.stats b {
+  @apply block text-[22px] text-[#1f1a17];
+}
+
+.hero-card {
+  @apply rounded-[28px] border border-[#e8e8e8] bg-white p-7 text-center;
+}
+
+.rider {
+  animation: ride 2.6s ease-in-out infinite alternate;
+}
+
+.status {
+  @apply mt-5 rounded-[18px] border border-[#e8e8e8] bg-white p-4 text-left;
+}
+
+.bar i {
+  @apply block h-full w-[70%] bg-[#ff5a1f];
+}
+
+section {
+  @apply py-12;
+}
+
+h2 {
+  @apply mb-2 text-[30px] font-bold tracking-[-0.8px];
+}
+
+.sub {
+  @apply mb-7 text-[#6b625b];
+}
+
+.grid {
+  @apply grid gap-4;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.tile {
+  @apply rounded-[20px] border border-[#e8e8e8] bg-white p-[22px];
+}
+
+.tile h3 {
+  @apply mb-1 mt-2.5 text-lg font-semibold;
+}
+
+.tile p,
+.pcard p {
+  @apply m-0 text-sm text-[#6b625b];
+}
+
+.steps .n {
+  @apply inline-grid h-[34px] w-[34px] place-items-center rounded-full bg-[#ff5a1f] font-bold text-white;
+}
+
+.cta {
+  @apply my-6 mb-12 rounded-[28px] bg-[#ff5a1f] px-7 py-11 text-center text-white;
+}
+
+.cta h2 {
+  @apply mb-4;
+}
+
+.cta .btn {
+  @apply bg-white text-[#ff5a1f];
+}
+
+.show {
+  @apply relative mt-5 h-[540px] overflow-hidden rounded-[28px] border border-[#eadfd5] bg-white text-[#1f1a17];
+  --text: #1f1a17;
+  --muted: #6b625b;
+  --line: #eadfd5;
+  --surface: #fff;
+}
+
+.cats {
+  @apply absolute left-7 top-[26px] z-[3] m-0 grid list-none gap-0.5 p-0;
+}
+
+.cats li {
+  @apply cursor-pointer uppercase tracking-[0.5px] text-transparent;
+  font: 800 26px/1.05 Impact, "Arial Narrow", sans-serif;
+  -webkit-text-stroke: 1px var(--muted);
+  transition: color 0.3s;
+}
+
+.cats li.on {
+  color: var(--text);
+  -webkit-text-stroke: 0;
+}
+
+.items {
+  @apply absolute inset-x-0 bottom-[150px] top-0;
+}
+
+.it {
+  @apply absolute left-1/2 top-1/2 flex h-[min(340px,60vw)] w-[min(340px,60vw)] items-center justify-center;
+  transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.9s, filter 0.9s;
+}
+
+.it img {
+  @apply block max-h-full max-w-full object-contain;
+  filter: drop-shadow(0 26px 20px rgba(0, 0, 0, 0.3));
+}
+
+.it[data-o="0"] {
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1.15);
+  z-index: 2;
+}
+
+.it[data-o="0"] img {
+  animation: bob 3.2s ease-in-out infinite alternate;
+}
+
+.it[data-o="-1"] {
+  transform: translate(calc(-50% - min(36vw, 330px)), -50%) rotate(10deg) scale(0.7);
+  filter: blur(6px);
+  opacity: 0.55;
+}
+
+.it[data-o="1"] {
+  transform: translate(calc(-50% + min(36vw, 330px)), -50%) rotate(-24deg) scale(0.7);
+  filter: blur(6px);
+  opacity: 0.55;
+}
+
+.it[data-o="h"] {
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.items::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 36%;
+  height: 28px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.3), transparent);
+}
+
+.info {
+  @apply absolute inset-x-0 bottom-6 z-[3] px-4 text-center;
+}
+
+.nm {
+  @apply m-0 uppercase tracking-[1px];
+  font: 800 clamp(34px, 7vw, 60px)/1 Impact, "Arial Narrow", sans-serif;
+}
+
+.ds {
+  @apply my-1.5 mb-3.5 text-sm text-[#6b625b];
+}
+
+.swap {
+  animation: swap 0.6s both;
+}
+
+.nav {
+  @apply absolute top-[42%] z-[4] h-11 w-11 cursor-pointer rounded-full border border-[#e8e8e8] bg-white text-[22px] text-[#1f1a17];
+}
+
+.prev {
+  left: 14px;
+}
+
+.next {
+  right: 14px;
+}
+
+.mk-tools {
+  @apply mb-5 flex flex-wrap gap-2.5;
+}
+
+.mk-tools input,
+.mk-tools select,
+.fm input,
+.fm select,
+.fm textarea {
+  @apply min-w-0 rounded-xl border border-[#e8e8e8] bg-white px-3 py-2.5 text-[#1f1a17] outline-none;
+}
+
+.mk-tools input {
+  @apply min-w-[180px] flex-1;
+}
+
+.pcard {
+  @apply flex flex-col overflow-hidden rounded-[20px] border border-[#e8e8e8] bg-white;
+}
+
+.pcard .im {
+  @apply relative flex h-[170px] items-center justify-center bg-[#faf7f5];
+}
+
+.pcard .im img {
+  @apply max-h-full max-w-full object-contain;
+}
+
+.pcard .bd {
+  @apply flex flex-1 flex-col gap-1 px-4 pb-4 pt-3.5;
+}
+
+.pcard .co {
+  @apply text-xs font-bold uppercase tracking-[0.4px] text-[#ff5a1f];
+}
+
+.pcard h3 {
+  @apply m-0 text-[17px] font-semibold;
+}
+
+.pcard .ft {
+  @apply mt-auto flex items-center justify-between gap-2 pt-2.5;
+}
+
+.pcard .pr {
+  @apply font-bold;
+}
+
+.pcard .del,
+.del {
+  @apply cursor-pointer border-0 bg-transparent text-[13px] text-[#6b625b] underline;
+}
+
+.badge {
+  @apply absolute left-2.5 top-2.5 rounded-full bg-[#ff5a1f] px-2 py-[3px] text-[11px] font-extrabold text-white;
+}
+
+.was {
+  @apply text-[13px] font-normal text-[#6b625b];
+}
+
+.acts2 {
+  @apply mt-2.5 flex gap-2;
+}
+
+.acts2 .btn {
+  @apply flex-1 text-center;
+}
+
+.empty {
+  @apply py-6 text-[#6b625b];
+}
+
+.note {
+  @apply mt-2.5 text-[13px] text-[#6b625b];
+}
+
+dialog {
+  @apply w-[calc(100%-32px)] max-w-[480px] rounded-[24px] border-0 bg-white p-0 text-[#1f1a17];
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+dialog.wide {
+  @apply max-w-[860px];
+}
+
+.dialog-frame {
+  position: relative;
+}
+
+.fm {
+  @apply grid gap-3 p-6;
+}
+
+.fm h2 {
+  @apply m-0;
+}
+
+.fm label,
+.pinf label {
+  @apply grid gap-1 text-sm font-semibold;
+}
+
+.fm label.chk {
+  @apply flex cursor-pointer items-center gap-2;
+}
+
+.fm label.chk input {
+  @apply h-4 w-4 flex-none;
+  padding: 0;
+}
+
+.fm textarea {
+  @apply min-h-[70px] resize-y;
+}
+
+.fm .row {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.fm .acts {
+  @apply mt-1 flex justify-end gap-2.5;
+}
+
+.fm .prev-img {
+  @apply mx-auto hidden max-h-[120px] max-w-full object-contain;
+}
+
+.fm .msg {
+  @apply min-h-[1.2em] text-sm;
+}
+
+.fm .msg.err {
+  color: #c0392b;
+}
+
+.x {
+  @apply absolute right-3.5 top-2.5 z-[2] cursor-pointer border-0 bg-transparent text-[28px] text-[#6b625b];
+}
+
+.pg {
+  @apply grid grid-cols-2 gap-[22px] px-6 pb-2 pt-7;
+}
+
+.pim {
+  @apply flex min-h-[240px] items-center justify-center rounded-[18px] bg-[#faf7f5] p-4;
+}
+
+.pim img {
+  @apply max-h-[340px] max-w-full object-contain;
+}
+
+.pinf {
+  @apply grid content-start gap-2.5;
+}
+
+.pinf h2 {
+  @apply m-0;
+}
+
+.pinf select,
+.rf input,
+.rf select {
+  @apply min-w-0 rounded-xl border border-[#e8e8e8] bg-white px-2.5 py-2 text-[#1f1a17];
+}
+
+.pr.big {
+  @apply text-2xl;
+}
+
+.revs {
+  @apply px-6 pb-6 pt-2;
+}
+
+.revs h3 {
+  @apply my-2;
+}
+
+.rev {
+  @apply border-t border-[#e8e8e8] py-2;
+}
+
+.rev p {
+  @apply mb-0 mt-0.5 text-sm text-[#6b625b];
+}
+
+.rf {
+  @apply mt-2.5 flex flex-wrap gap-2;
+}
+
+.rf input {
+  @apply min-w-[120px] flex-1;
+}
+
+.crow {
+  @apply flex items-center gap-3 border-b border-[#e8e8e8] py-2.5;
+}
+
+.crow img {
+  @apply h-16 w-16 rounded-xl bg-[#faf7f5] object-contain;
+}
+
+.cm {
+  @apply grid flex-1 gap-0.5;
+}
+
+.cm small {
+  @apply text-[#6b625b];
+}
+
+.rt {
+  @apply grid gap-1 text-right font-bold;
+}
+
+.qty {
+  @apply flex items-center gap-2;
+}
+
+.qty button {
+  @apply h-[26px] w-[26px] cursor-pointer rounded-full border border-[#e8e8e8] bg-white text-[#1f1a17];
+}
+
+.srow {
+  @apply flex justify-between py-[3px] text-[15px];
+}
+
+.srow.tot {
+  @apply mt-1 border-t border-[#e8e8e8] pt-2 text-[17px] font-extrabold;
+}
+
+.ft2 {
+  @apply grid items-start gap-6 border-t border-[#e8e8e8] py-7 text-sm text-[#6b625b];
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr;
+}
+
+.ft2 b {
+  @apply mb-1.5 block text-[#1f1a17];
+}
+
+.ft2 a,
+.lnk {
+  @apply block cursor-pointer border-0 bg-transparent py-0.5 text-left text-inherit;
+}
+
+.ft2 .copy {
+  @apply col-span-full border-t border-[#e8e8e8] pt-4;
+}
+
+.sub2 {
+  @apply mt-2 flex gap-1.5;
+}
+
+.sub2 input {
+  @apply min-w-0 flex-1 rounded-full border border-[#e8e8e8] bg-white px-3 py-2 text-[#1f1a17];
+}
+
+.burger {
+  display: none;
+}
+
+.mpanel {
+  display: grid;
+}
+
+@keyframes ride {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(6px); }
+}
+
+@keyframes bob {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(12px); }
+}
+
+@keyframes swap {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rider,
+  .show * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .links,
+  .sw {
+    display: none;
+  }
+
+  .burger {
+    display: inline-block;
+  }
+
+  .an {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  section {
+    @apply py-9;
+  }
+
+  .show {
+    @apply h-[500px];
+  }
+
+  .cats {
+    @apply right-4 top-4 flex gap-3 overflow-x-auto pb-1;
+    max-height: none;
+    scrollbar-width: none;
+  }
+
+  .cats li {
+    @apply flex-none whitespace-nowrap text-lg;
+  }
+
+  .nav {
+    top: 46%;
+  }
+
+  .stats {
+    @apply gap-x-6 gap-y-4;
+  }
+
+  .pg {
+    @apply grid-cols-1;
+  }
+
+  .ft2 {
+    @apply grid-cols-2;
+  }
+
+  .ft2 > div:first-child {
+    @apply col-span-full;
+  }
+
+  .pim {
+    min-height: 200px;
+  }
+
+  .pim img {
+    max-height: 240px;
+  }
+
+  .mk-tools select {
+    @apply min-w-[140px] flex-1;
+  }
+
+  .mpanel {
+    max-height: 70vh;
+    overflow: auto;
+  }
+
+  .cta {
+    @apply px-5 py-8;
+  }
+
+  .cta h2 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-[26px];
+  }
+}
+
+@media (max-width: 560px) {
+  .who,
+  #out,
+  #sellbtn {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    @apply px-4;
+  }
+
+  .show {
+    @apply h-[460px] rounded-[22px];
+  }
+
+  .nm {
+    @apply text-[30px];
+  }
+
+  .nav {
+    @apply h-[38px] w-[38px];
+  }
+
+  .crow {
+    @apply flex-wrap;
+  }
+
+  .ft2 {
+    @apply grid-cols-1;
+  }
+
+  .hero-card {
+    @apply rounded-[22px] p-[18px];
+  }
+
+  .track {
+    @apply max-w-full;
+  }
+
+  .fm {
+    @apply p-[18px];
+  }
+
+  .fm .row {
+    @apply grid-cols-1;
+  }
+
+  .fm .acts {
+    @apply flex-wrap;
+  }
+
+  .fm .acts .btn {
+    @apply flex-1;
+  }
+
+  dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .pg {
+    @apply px-4 pb-1 pt-5;
+  }
+
+  .revs {
+    @apply px-4 pb-5 pt-2;
+  }
+}
+
+@media (min-width: 761px) {
+  .cats {
+    max-height: calc(100% - 210px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .catbar button {
+    @apply px-4 py-[9px];
+  }
+
+  .btn.sm {
+    min-height: 40px;
+  }
+
+  .qty button {
+    @apply h-[34px] w-[34px];
+  }
+
+  .menu button {
+    @apply py-3;
+  }
+}
