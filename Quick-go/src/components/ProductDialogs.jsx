@@ -1,4 +1,40 @@
-export function ProductDialogs() {
+export function ProductDialogs({ cartPage = false }) {
+  const cartContents = (
+    <div className="fm cart-panel">
+      <header className="cart-header">
+        <div>
+          <p className="eyebrow">QUICK GO ORDER</p>
+          <h2 id="cart-title">Your cart</h2>
+          <p className="cart-subtitle"><span id="cart-item-count">0 items</span> · Review your picks before checkout</p>
+        </div>
+      </header>
+      <div className="cart-layout">
+        <div id="cl" className="cart-items" aria-live="polite" />
+        <aside className="cart-order-summary" aria-label="Order summary">
+          <h3>Order summary</h3>
+          <label className="cart-delivery-label" htmlFor="cart-delivery">Delivery option</label>
+          <select id="cart-delivery" className="cart-delivery-select" defaultValue="s">
+            <option value="s">Standard · $1.99 · ~45 min</option>
+            <option value="x">Express · $3.99 · ~20 min</option>
+          </select>
+          <div className="cart-promo-note"><strong>Free delivery</strong><span>Use QUICKGO at checkout to remove the delivery fee.</span></div>
+          <div className="cart-total-list" id="ct" />
+          <p className="cart-shipping-note">Estimated total includes your selected delivery. No tax is added in this demo.</p>
+          <p className="cart-trust-note">Demo checkout · No payment is collected.</p>
+        </aside>
+      </div>
+      <section className="cart-upsells" id="cart-upsells" aria-labelledby="cart-upsells-title">
+        <h3 id="cart-upsells-title">You might also like</h3>
+        <div className="cart-upsell-grid" id="cart-upsell-grid" />
+      </section>
+      <div className="acts cart-actions">
+        <button className="btn ghost" id="cx" type="button">Continue shopping</button>
+        <button className="btn" id="tocheckout" type="button">Continue to checkout</button>
+      </div>
+      <p className="cart-footnote">Clear delivery estimates · No payment is taken in this demo</p>
+    </div>
+  )
+
   return (
     <>
       <dialog id="mdlg" className="wide">
@@ -13,35 +49,11 @@ export function ProductDialogs() {
           <div id="pbody" />
         </div>
       </dialog>
-      <dialog id="cdlg" className="cart-dialog" aria-labelledby="cart-title">
-        <div className="fm cart-panel">
-          <header className="cart-header">
-            <div>
-              <p className="eyebrow">QUICK GO ORDER</p>
-              <h2 id="cart-title">Your cart</h2>
-              <p className="cart-subtitle"><span id="cart-item-count">0 items</span> · Review your picks before checkout</p>
-            </div>
-          </header>
-          <div className="cart-layout">
-            <div id="cl" className="cart-items" aria-live="polite" />
-            <aside className="cart-order-summary" aria-label="Order summary">
-              <h3>Order summary</h3>
-              <label className="cart-delivery-label" htmlFor="cart-delivery">Delivery option</label>
-              <select id="cart-delivery" className="cart-delivery-select" defaultValue="s">
-                <option value="s">Standard · $1.99 · ~45 min</option>
-                <option value="x">Express · $3.99 · ~20 min</option>
-              </select>
-              <div className="cart-total-list" id="ct" />
-              <p className="cart-shipping-note">Estimated total includes your selected delivery. No tax is added in this demo.</p>
-            </aside>
-          </div>
-          <div className="acts cart-actions">
-            <button className="btn ghost" id="cx" type="button">Continue shopping</button>
-            <button className="btn" id="tocheckout" type="button">Continue to checkout</button>
-          </div>
-          <p className="cart-footnote">Clear delivery estimates · No payment is taken in this demo</p>
-        </div>
-      </dialog>
+      {cartPage ? (
+        <section className="cart-page-surface" aria-labelledby="cart-title">{cartContents}</section>
+      ) : (
+        <dialog id="cdlg" className="cart-dialog" aria-labelledby="cart-title">{cartContents}</dialog>
+      )}
       <dialog id="kdlg" className="checkout-dialog" aria-labelledby="checkout-title">
         <form className="fm checkout-form" id="kf">
           <header className="checkout-header">

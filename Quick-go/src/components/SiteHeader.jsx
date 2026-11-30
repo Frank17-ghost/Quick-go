@@ -1,24 +1,27 @@
-export function SiteHeader() {
+export function SiteHeader({ cartPage = false }) {
+  const sectionHref = (section) => cartPage ? `/#${section}` : `#${section}`
+
   return (
-    <header className="site-header sticky top-0 z-10 border-b border-[#e8e8e8] bg-white">
+    <header className={`site-header sticky top-0 z-10 border-b border-[#e8e8e8] bg-white${cartPage ? ' site-header-cart' : ''}`}>
       <div className="header-wrap wrap mx-auto w-full max-w-[1240px] px-4 sm:px-5">
         <nav className="site-nav flex h-16 items-center justify-between gap-3">
-          <a className="logo block shrink-0" href="#top" aria-label="Quick Go">
+          <a className="logo block shrink-0" href={cartPage ? '/' : '#top'} aria-label="Quick Go">
             <img className="block h-11 w-auto max-w-[42vw] object-contain" src="/assets/logo.webp" alt="" />
           </a>
           <div className="links flex items-center gap-5 whitespace-nowrap text-[15px] text-[#6b625b]">
-            <a href="#market">Marketplace</a>
+            <a href={sectionHref('market')}>Marketplace</a>
             <div className="dd relative">
               <button className="lnk2" id="catbtn" type="button" aria-expanded="false">
                 Categories ▾
               </button>
               <div className="menu" id="catmenu" hidden />
             </div>
-            <a href="#offers">Offers</a>
-            <a href="#how">How it works</a>
-            <a href="#pricing">Pricing</a>
+            <a href={sectionHref('offers')}>Offers</a>
+            <a href={sectionHref('how')}>How it works</a>
+            <a href={sectionHref('pricing')}>Pricing</a>
           </div>
           <div className="hacts flex shrink-0 items-center gap-2">
+            {cartPage && <a className="btn ghost sm cart-return-link" href="/#market">Continue shopping</a>}
             <div className="sw relative">
               <input
                 className="hq"
@@ -52,11 +55,11 @@ export function SiteHeader() {
       </div>
       <div className="mpanel" id="mpanel" hidden>
         <input className="qin" id="mq" type="search" placeholder="Search products" aria-label="Search products" />
-        <a href="#market">Marketplace</a>
-        <a href="#offers">Offers</a>
-        <a href="#arrivals">New arrivals</a>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
+        <a href={sectionHref('market')}>Marketplace</a>
+        <a href={sectionHref('offers')}>Offers</a>
+        <a href={sectionHref('arrivals')}>New arrivals</a>
+        <a href={sectionHref('how')}>How it works</a>
+        <a href={sectionHref('pricing')}>Pricing</a>
         <div className="grp" id="mout">
           <button className="btn ghost" id="mlogin" type="button">Log in</button>
           <button className="btn" id="msign" type="button">Sign up</button>
