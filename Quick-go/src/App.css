@@ -537,6 +537,14 @@ dialog::backdrop {
   @apply flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3 py-3 text-sm font-semibold shadow-sm;
 }
 
+.auth-choice > span {
+  @apply grid gap-1;
+}
+
+.auth-choice small {
+  @apply text-[11px] font-normal leading-4 text-[#6b625b];
+}
+
 .auth-choice input {
   accent-color: #ff5a1f;
 }

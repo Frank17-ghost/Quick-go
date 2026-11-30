@@ -251,9 +251,9 @@ if(b&&b.tagName==='BUTTON'&&b.dataset.arm!=='1'){b.dataset.arm='1';var t0=b.text
 if(store==='db'){window.__col.doc(p.id).delete()}else{posted=posted.filter(function(x){return x.id!==p.id});localSave();build()}return true}
 /* login / sign-up upgrades */
 function pwScore(pw){var s=0;if(pw.length>=8)s++;if(pw.length>=12)s++;if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;return s>=5?3:s===4?2:s===3?1:0}
-function syncType(){$('aco').firstChild.nodeValue=af.elements.ty.value==='shopper'?'Your name':'Company name'}
+function syncType(){$('aco').firstChild.nodeValue=af.elements.ty.value==='shopper'?'Your name':'Business name'}
 [].forEach.call(af.querySelectorAll('input[name=ty]'),function(r){r.onchange=syncType});
-function setMode(m){mode=m;var r=m==='register';$('at').textContent=r?'Create your account':'Log in';$('atype').hidden=!r;$('aco').hidden=!r;$('apw2').hidden=!r;
+function setMode(m){mode=m;var r=m==='register';$('at').textContent=r?'Create your account':'Log in';$('atype').hidden=!r;$('aco').hidden=!r;$('apw2').hidden=!r;af.elements.ty[0].required=r;
 $('ago').textContent=r?'Create account':'Log in';$('aswitch').textContent=r?'I have an account':'Create account';af.elements.pw.autocomplete=r?'new-password':'current-password';
 af.elements.pw.type='password';af.elements.pw2.type='password';$('showpw').checked=false;$('pwm').textContent='';amsg.textContent='';amsg.className='msg';syncType()}
 $('showpw').onchange=function(){var t=this.checked?'text':'password';af.elements.pw.type=t;af.elements.pw2.type=t};
@@ -266,7 +266,8 @@ if(Date.now()<lockUntil)return bad('Too many attempts. Try again in '+Math.ceil(
 if(pw.length<8)return bad('Password must be at least 8 characters.');
 var done=function(a){fails=0;closeAuth();setAcct(a);if(pendingSell){pendingSell=false;if(a.type!=='shopper')openForm()}};
 if(mode==='register'){var ty=f.ty.value,co=f.co.value.trim();
-if(!co)return bad(ty==='shopper'?'Please enter your name.':'Please enter your company name.');
+if(!ty)return bad('Choose whether you are signing up as a buyer or seller.');
+if(!co)return bad(ty==='shopper'?'Please enter your name.':'Please enter your business name.');
 if(pwScore(pw)<1)return bad('Choose a stronger password: mix upper and lower case, numbers or symbols.');
 if(pw!==f.pw2.value)return bad('Passwords do not match.');
 if(accs[em])return bad('An account with this email already exists.');

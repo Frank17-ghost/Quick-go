@@ -74,8 +74,8 @@ export function ProductDialogs() {
           <h2 id="at">Log in</h2>
           <p className="auth-intro" id="auth-description">Sign in or create an account to manage your Quick Go activity.</p>
           <div className="seg auth-type" id="atype" hidden>
-            <label className="auth-choice"><input type="radio" name="ty" value="seller" defaultChecked /> Company</label>
-            <label className="auth-choice"><input type="radio" name="ty" value="shopper" /> Shopper</label>
+            <label className="auth-choice"><input type="radio" name="ty" value="seller" /><span><strong>Seller</strong><small>Manage your business and listings</small></span></label>
+            <label className="auth-choice"><input type="radio" name="ty" value="shopper" /><span><strong>Buyer</strong><small>Discover and order products</small></span></label>
           </div>
           <label id="aco" hidden>Company name<input name="co" maxLength="60" autoComplete="organization" placeholder="Your company name" /></label>
           <label>Email<input name="em" type="email" required autoComplete="email" placeholder="you@example.com" /></label>
