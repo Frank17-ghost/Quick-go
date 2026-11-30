@@ -35,8 +35,8 @@ export function SiteHeader() {
             </button>
             <span className="who" id="who" hidden />
             <div className="grp" id="out">
-              <button className="btn ghost sm" id="authbtn" type="button">Log in</button>
-              <button className="btn sm" id="signup" type="button">Sign up</button>
+              <a className="btn ghost sm" id="authbtn" href="/login">Log in</a>
+              <a className="btn sm" id="signup" href="/login?mode=signup">Sign up</a>
             </div>
             <div className="dd relative" id="inn" hidden>
               <button className="av" id="avb" type="button" aria-haspopup="true" aria-expanded="false">

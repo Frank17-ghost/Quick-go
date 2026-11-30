@@ -52,11 +52,11 @@ posted.sort(function(a,b){return(a.t||0)-(b.t||0)});build()},function(){})})}).c
 /* ---- post form ---- */
 var dlg=document.getElementById('dlg'),fm=document.getElementById('fm'),fc=document.getElementById('fc'),msg=document.getElementById('msg'),pv=document.getElementById('pv'),newcat=document.getElementById('newcat'),imgData='';
 function openForm(){
-if(!acct){openAuth('login',true);return}if(acct.type==='shopper'){openAuth('register',true);amsg.textContent='Selling needs a company account.';return}
+if(!acct){window.location.href='/login?role=seller';return}if(acct.type==='shopper'){window.location.href='/login?role=seller';return}
 fc.innerHTML='';cats().concat(['+ New category']).forEach(function(c){var x=document.createElement('option');x.value=c;x.textContent=c;fc.appendChild(x)});
 newcat.hidden=true;msg.textContent='';msg.className='msg';pv.style.display='none';imgData='';fm.reset();fm.elements.co.value=acct.co;fm.elements.co.readOnly=true;
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
-[].forEach.call(document.querySelectorAll('[data-sell]'),function(b){b.onclick=openForm});
+[].forEach.call(document.querySelectorAll('[data-sell]'),function(b){b.onclick=function(){window.location.href='/login?role=seller'}});
 document.getElementById('cancel').onclick=function(){dlg.close?dlg.close():dlg.removeAttribute('open')};
 fc.onchange=function(){newcat.hidden=fc.value!=='+ New category'};
 fm.elements.im.onchange=function(){
@@ -81,9 +81,8 @@ var adlg=document.getElementById('adlg'),af=document.getElementById('af'),amsg=d
 function accounts(){try{return JSON.parse(localStorage.getItem(ACC)||'{}')}catch{return{}}}
 function saveAccounts(a){try{localStorage.setItem(ACC,JSON.stringify(a))}catch(error){console.error('Unable to save account information.',error)}}
 function hash(pw,salt){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw)).then(function(d){return[].map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
-function openAuth(m,sell){pendingSell=!!sell;af.reset();setMode(m);if(adlg.showModal)adlg.showModal();else adlg.setAttribute('open','')}
 function closeAuth(){adlg.close?adlg.close():adlg.removeAttribute('open')}
-document.getElementById('authbtn').onclick=function(){if(acct)setAcct(null);else openAuth('login',false)};
+document.getElementById('authbtn').onclick=function(event){event.preventDefault();window.location.href='/login'};
 document.getElementById('acancel').onclick=closeAuth;
 document.getElementById('aswitch').onclick=function(){setMode(mode==='login'?'register':'login')};
 af.onsubmit=function(e){e.preventDefault();var f=af.elements,em=f.em.value.trim().toLowerCase(),pw=f.pw.value,accs=accounts();
@@ -227,10 +226,10 @@ var handleDocumentClick=function(e){if(!e.target.closest('.menu,.av,.lnk2,.sw'))
 document.addEventListener('click',handleDocumentClick);
 var handleDocumentKeydown=function(e){if(e.key==='Escape')hideMenus()};
 document.addEventListener('keydown',handleDocumentKeydown);
-$('signup').onclick=function(){openAuth('register',false)};
+$('signup').onclick=function(event){event.preventDefault();window.location.href='/login?mode=signup'};
 $('burger').onclick=function(){var p=$('mpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden))};
 $('mpanel').onclick=function(e){if(e.target.tagName==='A')this.hidden=true};
-$('mlogin').onclick=function(){$('mpanel').hidden=true;openAuth('login',false)};$('msign').onclick=function(){$('mpanel').hidden=true;openAuth('register',false)};
+$('mlogin').onclick=function(){$('mpanel').hidden=true;window.location.href='/login'};$('msign').onclick=function(){$('mpanel').hidden=true;window.location.href='/login?mode=signup'};
 $('mdash').onclick=function(){$('mpanel').hidden=true;openDash()};$('mlogout').onclick=function(){$('mpanel').hidden=true;setAcct(null)};
 $('mq').oninput=function(){q.value=this.value;hq.value=this.value;renderMarket()};$('mq').onkeydown=function(e){if(e.key==='Enter'){$('mpanel').hidden=true;$('market').scrollIntoView({behavior:'smooth'})}};
 function suggest(){var t=hq.value.trim().toLowerCase(),box=$('sug');box.innerHTML='';if(!t){box.hidden=true;return}

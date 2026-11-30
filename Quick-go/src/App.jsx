@@ -6,9 +6,15 @@ import { FeaturedProducts, Hero, MarketingSections } from './components/LandingS
 import { Marketplace } from './components/Marketplace.jsx'
 import { ProductDialogs } from './components/ProductDialogs.jsx'
 import { SiteFooter } from './components/SiteFooter.jsx'
+import { LoginPage } from './components/LoginPage.jsx'
 
 export default function App() {
-  useEffect(() => initializeLegacyPage(), [])
+  const isLoginPage = window.location.pathname === '/login'
+  useEffect(() => {
+    if (!isLoginPage) initializeLegacyPage()
+  }, [isLoginPage])
+
+  if (isLoginPage) return <LoginPage />
 
   return (
     <>
