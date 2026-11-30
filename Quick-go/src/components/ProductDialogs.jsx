@@ -65,26 +65,33 @@ export function ProductDialogs() {
           </div>
         </div>
       </dialog>
-      <dialog id="adlg">
-        <form className="fm" id="af">
+      <dialog id="adlg" className="auth-dialog" aria-labelledby="at" aria-describedby="auth-description">
+        <form className="fm auth-form" id="af">
+          <div className="auth-brand">
+            <img src="/assets/logo.webp" alt="Quick Go" />
+            <span>ACCOUNT ACCESS</span>
+          </div>
           <h2 id="at">Log in</h2>
-          <div className="seg" id="atype" hidden>
-            <label><input type="radio" name="ty" value="seller" defaultChecked /> Company (sell)</label>
-            <label><input type="radio" name="ty" value="shopper" /> Shopper (buy)</label>
+          <p className="auth-intro" id="auth-description">Sign in or create an account to manage your Quick Go activity.</p>
+          <div className="seg auth-type" id="atype" hidden>
+            <label className="auth-choice"><input type="radio" name="ty" value="seller" defaultChecked /> Company</label>
+            <label className="auth-choice"><input type="radio" name="ty" value="shopper" /> Shopper</label>
           </div>
-          <label id="aco" hidden>Company name<input name="co" maxLength="60" autoComplete="organization" /></label>
-          <label>Email<input name="em" type="email" required autoComplete="email" /></label>
-          <label>Password<input name="pw" type="password" required minLength="8" autoComplete="current-password" /></label>
-          <label id="apw2" hidden>Confirm password<input name="pw2" type="password" autoComplete="new-password" /></label>
-          <small id="pwm" className="note" />
-          <label className="chk"><input type="checkbox" id="showpw" /> Show password</label>
-          <div className="msg" id="amsg" />
-          <div className="acts">
-            <button className="btn ghost" id="acancel" type="button">Cancel</button>
-            <button className="btn ghost" id="aswitch" type="button">Create account</button>
+          <label id="aco" hidden>Company name<input name="co" maxLength="60" autoComplete="organization" placeholder="Your company name" /></label>
+          <label>Email<input name="em" type="email" required autoComplete="email" placeholder="you@example.com" /></label>
+          <label>Password<input name="pw" type="password" required minLength="8" autoComplete="current-password" placeholder="Enter your password" /></label>
+          <label id="apw2" hidden>Confirm password<input name="pw2" type="password" autoComplete="new-password" placeholder="Enter your password again" /></label>
+          <small id="pwm" className="auth-password-note" aria-live="polite" />
+          <label className="chk auth-show-password"><input type="checkbox" id="showpw" /> Show password</label>
+          <div className="msg auth-message" id="amsg" role="alert" aria-live="polite" />
+          <div className="auth-actions">
             <button className="btn" id="ago" type="submit">Log in</button>
+            <div className="auth-actions-secondary">
+              <button className="btn ghost" id="aswitch" type="button">Create account</button>
+              <button className="btn ghost" id="acancel" type="button">Cancel</button>
+            </div>
           </div>
-          <p className="note">Demo accounts are stored on this device only.</p>
+          <p className="auth-footnote">Demo mode: account information is saved on this device only.</p>
         </form>
       </dialog>
       <dialog id="dlg">
