@@ -426,11 +426,23 @@ h2 {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+#offers {
+  scroll-margin-top: 128px;
+}
+
 #offers .grid,
 #arrivals .grid,
 #market .grid {
   grid-auto-rows: 1fr;
   align-items: stretch;
+}
+
+#offers .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#offers .pcard .im {
+  height: 190px;
 }
 
 .tile {
@@ -1164,6 +1176,10 @@ dialog.wide {
 @media (max-width: 760px) {
   section {
     @apply py-9;
+  }
+
+  #offers .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .show {
