@@ -26,15 +26,20 @@ export function ProductDialogs() {
             <div id="cl" className="cart-items" aria-live="polite" />
             <aside className="cart-order-summary" aria-label="Order summary">
               <h3>Order summary</h3>
-              <div className="srow tot" id="ct" />
-              <p className="cart-shipping-note">Delivery options and final total are confirmed at checkout.</p>
+              <label className="cart-delivery-label" htmlFor="cart-delivery">Delivery option</label>
+              <select id="cart-delivery" className="cart-delivery-select" defaultValue="s">
+                <option value="s">Standard · $1.99 · ~45 min</option>
+                <option value="x">Express · $3.99 · ~20 min</option>
+              </select>
+              <div className="cart-total-list" id="ct" />
+              <p className="cart-shipping-note">Estimated total includes your selected delivery. No tax is added in this demo.</p>
             </aside>
           </div>
           <div className="acts cart-actions">
             <button className="btn ghost" id="cx" type="button">Continue shopping</button>
             <button className="btn" id="tocheckout" type="button">Continue to checkout</button>
           </div>
-          <p className="cart-footnote">Secure checkout · No payment is taken in this demo</p>
+          <p className="cart-footnote">Clear delivery estimates · No payment is taken in this demo</p>
         </div>
       </dialog>
       <dialog id="kdlg" className="checkout-dialog" aria-labelledby="checkout-title">
