@@ -216,7 +216,7 @@ function hideMenus(){$('amenu').hidden=true;$('catmenu').hidden=true;$('sug').hi
 function mi(t,fn){var b=el('button',null,t);b.type='button';b.onclick=function(){hideMenus();fn()};return b}
 function toMarket(c){if(window.location.pathname==='/cart'){window.location.href='/#market';return}catf.value=c;renderMarket();$('market').scrollIntoView({behavior:'smooth'})}
 function renderHdr(){var a=acct;$('authbtn').textContent='Log in';
-$('out').hidden=!!a;$('inn').hidden=!a;$('min').hidden=!a;$('mout').hidden=!!a;$('sellbtn').hidden=!!(a&&a.type==='shopper');
+$('out').hidden=!!a;$('inn').hidden=!a;$('min').hidden=!a;$('mout').hidden=!!a;
 if(a){$('ini').textContent=ini(a.co);$('an').textContent=a.co;var m=$('amenu');m.innerHTML='';var h=el('div','mh');h.appendChild(el('b',null,a.co));h.appendChild(el('small',null,a.em+' · '+(a.type==='shopper'?'Shopper':'Company account')));m.appendChild(h);
 m.appendChild(mi('My dashboard',openDash));if(a.type!=='shopper')m.appendChild(mi('Post a product',openForm));m.appendChild(mi('My cart',openCart));m.appendChild(mi('Log out',function(){setAcct(null)}))}
 var cm=$('catmenu');cm.innerHTML='';cm.appendChild(mi('All products',function(){toMarket('')}));cats().forEach(function(c){cm.appendChild(mi(c,function(){toMarket(c)}))})}
@@ -227,10 +227,9 @@ var handleDocumentClick=function(e){if(!e.target.closest('.menu,.av,.lnk2,.sw'))
 document.addEventListener('click',handleDocumentClick);
 var handleDocumentKeydown=function(e){if(e.key==='Escape')hideMenus()};
 document.addEventListener('keydown',handleDocumentKeydown);
-$('signup').onclick=function(event){event.preventDefault();window.location.href='/login?mode=signup'};
 $('burger').onclick=function(){var p=$('mpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden))};
 $('mpanel').onclick=function(e){if(e.target.tagName==='A')this.hidden=true};
-$('mlogin').onclick=function(){$('mpanel').hidden=true;window.location.href='/login'};$('msign').onclick=function(){$('mpanel').hidden=true;window.location.href='/login?mode=signup'};
+$('mlogin').onclick=function(){$('mpanel').hidden=true;window.location.href='/login'};
 $('mdash').onclick=function(){$('mpanel').hidden=true;openDash()};$('mlogout').onclick=function(){$('mpanel').hidden=true;setAcct(null)};
 $('mq').oninput=function(){q.value=this.value;hq.value=this.value;renderMarket()};$('mq').onkeydown=function(e){if(e.key==='Enter'){$('mpanel').hidden=true;$('market').scrollIntoView({behavior:'smooth'})}};
 function suggest(){var t=hq.value.trim().toLowerCase(),box=$('sug');box.innerHTML='';if(!t){box.hidden=true;return}

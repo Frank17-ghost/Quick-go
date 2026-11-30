@@ -9,4 +9,7 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
+  server: {
+    allowedHosts: ['sb-292vcb1xwajf.vercel.run'],
+  },
 })
