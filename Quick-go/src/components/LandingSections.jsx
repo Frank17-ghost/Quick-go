@@ -86,10 +86,6 @@ export function MarketingSections() {
           ))}
         </div>
       </section>
-      <div className="cta" id="get">
-        <h2>Run a business? Put your products in front of customers.</h2>
-        <button className="btn" type="button" data-sell>Sell on Quick Go</button>
-      </div>
     </>
   )
 }

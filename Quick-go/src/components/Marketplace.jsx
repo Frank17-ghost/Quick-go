@@ -22,7 +22,6 @@ export function Marketplace() {
             <option value="plh">Price: low to high</option>
             <option value="phl">Price: high to low</option>
           </select>
-          <button className="btn" type="button" data-sell>+ Post a product</button>
         </div>
         <div className="grid" id="mk" />
         <p className="note" id="mknote" />
