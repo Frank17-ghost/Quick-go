@@ -6,9 +6,38 @@ import { FeaturedProducts, Hero, MarketingSections } from './components/LandingS
 import { Marketplace } from './components/Marketplace.jsx'
 import { ProductDialogs } from './components/ProductDialogs.jsx'
 import { SiteFooter } from './components/SiteFooter.jsx'
+import { LoginPage } from './components/LoginPage.jsx'
 
 export default function App() {
-  useEffect(() => initializeLegacyPage(), [])
+  const isLoginPage = window.location.pathname === '/login'
+  const isCartPage = window.location.pathname === '/cart'
+  useEffect(() => {
+    if (!isLoginPage) initializeLegacyPage()
+  }, [isLoginPage])
+
+  if (isLoginPage) return <LoginPage />
+
+  if (isCartPage) {
+    return (
+      <>
+        <SiteHeader cartPage />
+        <main className="cart-route-main" id="top">
+          <div className="wrap mx-auto w-full max-w-[1080px] px-4 sm:px-5">
+            <ProductDialogs cartPage />
+          </div>
+          <div className="cart-page-support" aria-hidden="true">
+            <FeaturedProducts />
+            <Hero />
+            <Marketplace />
+            <MarketingSections />
+            <input id="subm" type="email" />
+            <button id="subb" type="button" />
+            <small id="subt" />
+          </div>
+        </main>
+      </>
+    )
+  }
 
   return (
     <>

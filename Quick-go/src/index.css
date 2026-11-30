@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-brand: #f15a31;
+  --color-brand-strong: #d94321;
+  --color-ink: #18231f;
+  --color-muted: #75817b;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f4f5ef;
+  --color-line: #e4e8e1;
+  --color-accent: #d9ee8b;
+}
