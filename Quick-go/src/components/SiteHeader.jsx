@@ -39,7 +39,6 @@ export function SiteHeader({ cartPage = false }) {
             <span className="who" id="who" hidden />
             <div className="grp" id="out">
               <a className="btn ghost sm" id="authbtn" href="/login">Log in</a>
-              <a className="btn sm" id="signup" href="/login?mode=signup">Sign up</a>
             </div>
             <div className="dd relative" id="inn" hidden>
               <button className="av" id="avb" type="button" aria-haspopup="true" aria-expanded="false">
@@ -48,7 +47,6 @@ export function SiteHeader({ cartPage = false }) {
               </button>
               <div className="menu" id="amenu" hidden />
             </div>
-            <button className="btn sm" id="sellbtn" type="button" data-sell>Sell</button>
             <button className="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
           </div>
         </nav>
@@ -62,13 +60,11 @@ export function SiteHeader({ cartPage = false }) {
         <a href={sectionHref('pricing')}>Pricing</a>
         <div className="grp" id="mout">
           <button className="btn ghost" id="mlogin" type="button">Log in</button>
-          <button className="btn" id="msign" type="button">Sign up</button>
         </div>
         <div id="min" hidden>
           <button className="lnk" id="mdash" type="button">My dashboard</button>
           <button className="lnk" id="mlogout" type="button">Log out</button>
         </div>
-        <button className="btn" type="button" data-sell>Sell on Quick Go</button>
       </div>
       <div className="catbar wrap mx-auto w-full max-w-[1240px] px-4 sm:px-5" id="catbar" />
     </header>

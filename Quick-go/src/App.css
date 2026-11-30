@@ -430,6 +430,13 @@ h2 {
   scroll-margin-top: 128px;
 }
 
+#offers .grid,
+#arrivals .grid,
+#market .grid {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
 #offers .grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -589,11 +596,11 @@ h2 {
 }
 
 .pcard {
-  @apply flex flex-col overflow-hidden rounded-[20px] border border-[#e8e8e8] bg-white;
+  @apply flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#e8e8e8] bg-white;
 }
 
 .pcard .im {
-  @apply relative flex h-[170px] items-center justify-center bg-[#faf7f5];
+  @apply relative flex h-[170px] shrink-0 items-center justify-center bg-[#faf7f5];
 }
 
 .pcard .im img {
@@ -601,7 +608,7 @@ h2 {
 }
 
 .pcard .bd {
-  @apply flex flex-1 flex-col gap-1 px-4 pb-4 pt-3.5;
+  @apply flex min-h-0 flex-1 flex-col gap-1 px-4 pb-4 pt-3.5;
 }
 
 .pcard .co {
@@ -610,10 +617,25 @@ h2 {
 
 .pcard h3 {
   @apply m-0 text-[17px] font-semibold;
+  display: -webkit-box;
+  min-height: 2.6em;
+  overflow: hidden;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.pcard .bd > p {
+  display: -webkit-box;
+  min-height: 2.8em;
+  overflow: hidden;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .pcard .ft {
-  @apply mt-auto flex items-center justify-between gap-2 pt-2.5;
+  @apply mt-auto flex min-h-7 items-center justify-between gap-2 pt-2.5;
 }
 
 .pcard .pr {
@@ -634,11 +656,18 @@ h2 {
 }
 
 .acts2 {
-  @apply mt-2.5 flex gap-2;
+  @apply mt-2.5 flex min-h-10 gap-2;
 }
 
 .acts2 .btn {
   @apply flex-1 text-center;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 8px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .empty {
