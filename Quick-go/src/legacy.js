@@ -250,14 +250,23 @@ function removeListing(p){var ev=window.event,b=ev&&ev.target;
 if(b&&b.tagName==='BUTTON'&&b.dataset.arm!=='1'){b.dataset.arm='1';var t0=b.textContent;b.textContent='Tap again to confirm';setTimeout(function(){b.dataset.arm='';b.textContent=t0},3000);return false}
 if(store==='db'){window.__col.doc(p.id).delete()}else{posted=posted.filter(function(x){return x.id!==p.id});localSave();build()}return true}
 /* login / sign-up upgrades */
-function pwScore(pw){var s=0;if(pw.length>=8)s++;if(pw.length>=12)s++;if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;return s>=5?3:s===4?2:s===3?1:0}
-function syncType(){$('aco').firstChild.nodeValue=af.elements.ty.value==='shopper'?'Your name':'Business name'}
+var passwordRules=[
+{id:'pw-rule-minimum',test:function(pw){return pw.length>=8}},
+{id:'pw-rule-length',test:function(pw){return pw.length>=12}},
+{id:'pw-rule-case',test:function(pw){return /[a-z]/.test(pw)&&/[A-Z]/.test(pw)}},
+{id:'pw-rule-number',test:function(pw){return /[0-9]/.test(pw)}},
+{id:'pw-rule-symbol',test:function(pw){return /[^A-Za-z0-9]/.test(pw)}}
+];
+function pwScore(pw){return passwordRules.filter(function(rule){return rule.test(pw)}).length}
+function syncType(){var isBuyer=af.elements.ty.value==='shopper';$('aco').firstChild.nodeValue=isBuyer?'Your name':'Business name';af.elements.co.placeholder=isBuyer?'Your full name':'Your business name'}
+function updatePasswordMatch(){var confirm=af.elements.pw2.value,match=$('pwmatch');match.textContent=confirm?(confirm===af.elements.pw.value?'Passwords match.':'Passwords do not match yet.'):'';match.className='auth-password-match'+(confirm?(confirm===af.elements.pw.value?' is-match':' is-mismatch'):'')}
+function updatePasswordFeedback(){var pw=af.elements.pw.value,score=pwScore(pw),labels=['Add a password to see its strength.','Weak password','Fair password','Good password','Strong password','Very strong password'];$('pwm').textContent=labels[score];var meter=$('pwm').nextElementSibling;meter.dataset.strength=String(score);[].forEach.call(meter.children,function(bar,index){bar.classList.toggle('is-active',index<score)});passwordRules.forEach(function(rule){$(rule.id).classList.toggle('is-met',rule.test(pw))});updatePasswordMatch()}
 [].forEach.call(af.querySelectorAll('input[name=ty]'),function(r){r.onchange=syncType});
-function setMode(m){mode=m;var r=m==='register';$('at').textContent=r?'Create your account':'Log in';$('atype').hidden=!r;$('aco').hidden=!r;$('apw2').hidden=!r;af.elements.ty[0].required=r;
+function setMode(m){mode=m;var r=m==='register';$('at').textContent=r?'Create your account':'Log in';$('atype').hidden=!r;$('aco').hidden=!r;$('apw2').hidden=!r;$('auth-password-feedback').hidden=!r;af.elements.ty[0].required=r;
 $('ago').textContent=r?'Create account':'Log in';$('aswitch').textContent=r?'I have an account':'Create account';af.elements.pw.autocomplete=r?'new-password':'current-password';
-af.elements.pw.type='password';af.elements.pw2.type='password';$('showpw').checked=false;$('pwm').textContent='';amsg.textContent='';amsg.className='msg';syncType()}
+af.elements.pw.type='password';af.elements.pw2.type='password';$('showpw').checked=false;amsg.textContent='';amsg.className='msg';syncType();updatePasswordFeedback()}
 $('showpw').onchange=function(){var t=this.checked?'text':'password';af.elements.pw.type=t;af.elements.pw2.type=t};
-af.elements.pw.oninput=function(){$('pwm').textContent=mode==='register'&&this.value?'Strength: '+['Weak','Fair','Good','Strong'][pwScore(this.value)]:''};
+af.elements.pw.oninput=updatePasswordFeedback;af.elements.pw2.oninput=updatePasswordMatch;
 var fails=0,lockUntil=0;
 af.onsubmit=function(e){e.preventDefault();var f=af.elements,em=f.em.value.trim().toLowerCase(),pw=f.pw.value,accs=accounts();
 function bad(t){amsg.textContent=t;amsg.className='msg err'}

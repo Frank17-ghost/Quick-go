@@ -553,8 +553,74 @@ dialog::backdrop {
   @apply text-[#6b625b];
 }
 
+.auth-password-feedback {
+  @apply grid gap-2.5 rounded-xl border border-[#eee9e5] bg-[#faf7f5] p-3;
+}
+
+.auth-strength-summary {
+  @apply grid gap-2;
+}
+
 .auth-password-note {
-  @apply -mt-3 min-h-[1em] text-xs text-[#6b625b];
+  @apply m-0 text-xs font-semibold text-[#6b625b];
+}
+
+.auth-strength-meter {
+  @apply grid grid-cols-5 gap-1;
+}
+
+.auth-strength-meter span {
+  @apply h-1 rounded-full bg-[#e4dfdb] transition-colors;
+}
+
+.auth-strength-meter[data-strength="1"] span.is-active {
+  @apply bg-[#c0392b];
+}
+
+.auth-strength-meter[data-strength="2"] span.is-active {
+  @apply bg-[#e67e22];
+}
+
+.auth-strength-meter[data-strength="3"] span.is-active {
+  @apply bg-[#e0a526];
+}
+
+.auth-strength-meter[data-strength="4"] span.is-active,
+.auth-strength-meter[data-strength="5"] span.is-active {
+  @apply bg-[#2f855a];
+}
+
+.auth-password-hint {
+  @apply m-0 text-xs leading-5 text-[#6b625b];
+}
+
+.auth-password-rules {
+  @apply m-0 grid list-none grid-cols-2 gap-x-2 gap-y-1 p-0;
+}
+
+.auth-password-rules li {
+  @apply flex items-center gap-1.5 text-[11px] leading-4 text-[#8a817b];
+}
+
+.auth-password-rules li::before {
+  content: "";
+  @apply h-1.5 w-1.5 flex-none rounded-full bg-[#d5cec8];
+}
+
+.auth-password-rules li.is-met {
+  @apply text-[#286a49];
+}
+
+.auth-password-rules li.is-met::before {
+  @apply bg-[#2f855a];
+}
+
+.auth-password-match {
+  @apply min-h-4 text-xs font-normal text-[#a93226];
+}
+
+.auth-password-match.is-match {
+  @apply text-[#286a49];
 }
 
 .auth-message {

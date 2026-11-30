@@ -79,9 +79,24 @@ export function ProductDialogs() {
           </div>
           <label id="aco" hidden>Company name<input name="co" maxLength="60" autoComplete="organization" placeholder="Your company name" /></label>
           <label>Email<input name="em" type="email" required autoComplete="email" placeholder="you@example.com" /></label>
-          <label>Password<input name="pw" type="password" required minLength="8" autoComplete="current-password" placeholder="Enter your password" /></label>
-          <label id="apw2" hidden>Confirm password<input name="pw2" type="password" autoComplete="new-password" placeholder="Enter your password again" /></label>
-          <small id="pwm" className="auth-password-note" aria-live="polite" />
+          <label>Password<input name="pw" type="password" required minLength="8" autoComplete="current-password" placeholder="Enter your password" aria-describedby="auth-password-hint" /></label>
+          <div className="auth-password-feedback" id="auth-password-feedback" hidden>
+            <div className="auth-strength-summary">
+              <p id="pwm" className="auth-password-note" role="status" aria-live="polite">Add a password to see its strength.</p>
+              <div className="auth-strength-meter" data-strength="0" aria-hidden="true">
+                <span /><span /><span /><span /><span />
+              </div>
+            </div>
+            <p className="auth-password-hint" id="auth-password-hint">Use at least 8 characters. Longer passphrases are even stronger.</p>
+            <ul className="auth-password-rules">
+              <li id="pw-rule-minimum">8 characters minimum</li>
+              <li id="pw-rule-length">12+ characters</li>
+              <li id="pw-rule-case">Uppercase and lowercase</li>
+              <li id="pw-rule-number">At least one number</li>
+              <li id="pw-rule-symbol">At least one symbol</li>
+            </ul>
+          </div>
+          <label id="apw2" hidden>Confirm password<input name="pw2" type="password" autoComplete="new-password" placeholder="Enter your password again" /><small id="pwmatch" className="auth-password-match" aria-live="polite" /></label>
           <label className="chk auth-show-password"><input type="checkbox" id="showpw" /> Show password</label>
           <div className="msg auth-message" id="amsg" role="alert" aria-live="polite" />
           <div className="auth-actions">
