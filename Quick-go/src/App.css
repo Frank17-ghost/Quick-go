@@ -778,14 +778,6 @@ dialog.wide {
   }
 }
 
-@media (max-width: 560px) {
-  .who,
-  #out,
-  #sellbtn {
-    display: none;
-  }
-}
-
 @media (max-width: 480px) {
   .wrap {
     @apply px-4;
