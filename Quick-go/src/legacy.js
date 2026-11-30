@@ -83,7 +83,6 @@ function saveAccounts(a){try{localStorage.setItem(ACC,JSON.stringify(a))}catch(e
 function hash(pw,salt){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw)).then(function(d){return[].map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
 function openAuth(m,sell){pendingSell=!!sell;af.reset();setMode(m);if(adlg.showModal)adlg.showModal();else adlg.setAttribute('open','')}
 function closeAuth(){adlg.close?adlg.close():adlg.removeAttribute('open')}
-document.getElementById('authbtn').onclick=function(){if(acct)setAcct(null);else openAuth('login',false)};
 document.getElementById('acancel').onclick=closeAuth;
 document.getElementById('aswitch').onclick=function(){setMode(mode==='login'?'register':'login')};
 af.onsubmit=function(e){e.preventDefault();var f=af.elements,em=f.em.value.trim().toLowerCase(),pw=f.pw.value,accs=accounts();
@@ -100,7 +99,6 @@ hash(pw,salt).then(function(h){var a={id:'a'+Math.random().toString(36).slice(2,
 else{var a=accs[em];if(!a)return bad('No account found for that email.');
 hash(pw,a.salt).then(function(h){if(h!==a.h)return bad('Incorrect password.');done(a)})}};
 try{var se=localStorage.getItem(SES);if(se&&accounts()[se])acct=accounts()[se]}catch(error){console.error('Unable to read the saved account session.',error)}
-if(acct){document.getElementById('who').textContent=acct.co;document.getElementById('authbtn').textContent='Log out'}
 
 /* ---- storefront: catalog, product page, cart, checkout ---- */
 var SP={'Mega Stack Burger':{p:'$8.99'},'Double Hood Zip Jacket':{p:'$39.00',w:'$55.00',sz:['S','M','L','XL'],cl:['Black','Grey']},'Wireless Headphones':{p:'$59.00',w:'$79.00',cl:['Black','White']},'iPhone 14 Pro Case':{p:'$12.00'},'Green Dial Watch':{p:'$149.00'}};
@@ -215,8 +213,8 @@ function myOrders(){try{return JSON.parse(localStorage.getItem('qg_orders')||'[]
 function hideMenus(){$('amenu').hidden=true;$('catmenu').hidden=true;$('sug').hidden=true;$('avb').setAttribute('aria-expanded','false');$('catbtn').setAttribute('aria-expanded','false')}
 function mi(t,fn){var b=el('button',null,t);b.type='button';b.onclick=function(){hideMenus();fn()};return b}
 function toMarket(c){catf.value=c;renderMarket();$('market').scrollIntoView({behavior:'smooth'})}
-function renderHdr(){var a=acct;$('authbtn').textContent='Log in';
-$('out').hidden=!!a;$('inn').hidden=!a;$('min').hidden=!a;$('mout').hidden=!!a;$('sellbtn').hidden=!!(a&&a.type==='shopper');
+function renderHdr(){var a=acct;
+$('inn').hidden=!a;$('min').hidden=!a;
 if(a){$('ini').textContent=ini(a.co);$('an').textContent=a.co;var m=$('amenu');m.innerHTML='';var h=el('div','mh');h.appendChild(el('b',null,a.co));h.appendChild(el('small',null,a.em+' · '+(a.type==='shopper'?'Shopper':'Company account')));m.appendChild(h);
 m.appendChild(mi('My dashboard',openDash));if(a.type!=='shopper')m.appendChild(mi('Post a product',openForm));m.appendChild(mi('My cart',openCart));m.appendChild(mi('Log out',function(){setAcct(null)}))}
 var cm=$('catmenu');cm.innerHTML='';cm.appendChild(mi('All products',function(){toMarket('')}));cats().forEach(function(c){cm.appendChild(mi(c,function(){toMarket(c)}))})}
@@ -227,10 +225,8 @@ var handleDocumentClick=function(e){if(!e.target.closest('.menu,.av,.lnk2,.sw'))
 document.addEventListener('click',handleDocumentClick);
 var handleDocumentKeydown=function(e){if(e.key==='Escape')hideMenus()};
 document.addEventListener('keydown',handleDocumentKeydown);
-$('signup').onclick=function(){openAuth('register',false)};
 $('burger').onclick=function(){var p=$('mpanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden))};
 $('mpanel').onclick=function(e){if(e.target.tagName==='A')this.hidden=true};
-$('mlogin').onclick=function(){$('mpanel').hidden=true;openAuth('login',false)};$('msign').onclick=function(){$('mpanel').hidden=true;openAuth('register',false)};
 $('mdash').onclick=function(){$('mpanel').hidden=true;openDash()};$('mlogout').onclick=function(){$('mpanel').hidden=true;setAcct(null)};
 $('mq').oninput=function(){q.value=this.value;hq.value=this.value;renderMarket()};$('mq').onkeydown=function(e){if(e.key==='Enter'){$('mpanel').hidden=true;$('market').scrollIntoView({behavior:'smooth'})}};
 function suggest(){var t=hq.value.trim().toLowerCase(),box=$('sug');box.innerHTML='';if(!t){box.hidden=true;return}
@@ -254,14 +250,23 @@ function removeListing(p){var ev=window.event,b=ev&&ev.target;
 if(b&&b.tagName==='BUTTON'&&b.dataset.arm!=='1'){b.dataset.arm='1';var t0=b.textContent;b.textContent='Tap again to confirm';setTimeout(function(){b.dataset.arm='';b.textContent=t0},3000);return false}
 if(store==='db'){window.__col.doc(p.id).delete()}else{posted=posted.filter(function(x){return x.id!==p.id});localSave();build()}return true}
 /* login / sign-up upgrades */
-function pwScore(pw){var s=0;if(pw.length>=8)s++;if(pw.length>=12)s++;if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;return s>=5?3:s===4?2:s===3?1:0}
-function syncType(){$('aco').firstChild.nodeValue=af.elements.ty.value==='shopper'?'Your name':'Company name'}
+var passwordRules=[
+{id:'pw-rule-minimum',test:function(pw){return pw.length>=8}},
+{id:'pw-rule-length',test:function(pw){return pw.length>=12}},
+{id:'pw-rule-case',test:function(pw){return /[a-z]/.test(pw)&&/[A-Z]/.test(pw)}},
+{id:'pw-rule-number',test:function(pw){return /[0-9]/.test(pw)}},
+{id:'pw-rule-symbol',test:function(pw){return /[^A-Za-z0-9]/.test(pw)}}
+];
+function pwScore(pw){return passwordRules.filter(function(rule){return rule.test(pw)}).length}
+function syncType(){var isBuyer=af.elements.ty.value==='shopper';$('aco').firstChild.nodeValue=isBuyer?'Your name':'Business name';af.elements.co.placeholder=isBuyer?'Your full name':'Your business name'}
+function updatePasswordMatch(){var confirm=af.elements.pw2.value,match=$('pwmatch');match.textContent=confirm?(confirm===af.elements.pw.value?'Passwords match.':'Passwords do not match yet.'):'';match.className='auth-password-match'+(confirm?(confirm===af.elements.pw.value?' is-match':' is-mismatch'):'')}
+function updatePasswordFeedback(){var pw=af.elements.pw.value,score=pwScore(pw),labels=['Add a password to see its strength.','Weak password','Fair password','Good password','Strong password','Very strong password'];$('pwm').textContent=labels[score];var meter=$('pwm').nextElementSibling;meter.dataset.strength=String(score);[].forEach.call(meter.children,function(bar,index){bar.classList.toggle('is-active',index<score)});passwordRules.forEach(function(rule){$(rule.id).classList.toggle('is-met',rule.test(pw))});updatePasswordMatch()}
 [].forEach.call(af.querySelectorAll('input[name=ty]'),function(r){r.onchange=syncType});
-function setMode(m){mode=m;var r=m==='register';$('at').textContent=r?'Create your account':'Log in';$('atype').hidden=!r;$('aco').hidden=!r;$('apw2').hidden=!r;
+function setMode(m){mode=m;var r=m==='register';$('at').textContent=r?'Create your account':'Log in';$('atype').hidden=!r;$('aco').hidden=!r;$('apw2').hidden=!r;$('auth-password-feedback').hidden=!r;af.elements.ty[0].required=r;
 $('ago').textContent=r?'Create account':'Log in';$('aswitch').textContent=r?'I have an account':'Create account';af.elements.pw.autocomplete=r?'new-password':'current-password';
-af.elements.pw.type='password';af.elements.pw2.type='password';$('showpw').checked=false;$('pwm').textContent='';amsg.textContent='';amsg.className='msg';syncType()}
+af.elements.pw.type='password';af.elements.pw2.type='password';$('showpw').checked=false;amsg.textContent='';amsg.className='msg';syncType();updatePasswordFeedback()}
 $('showpw').onchange=function(){var t=this.checked?'text':'password';af.elements.pw.type=t;af.elements.pw2.type=t};
-af.elements.pw.oninput=function(){$('pwm').textContent=mode==='register'&&this.value?'Strength: '+['Weak','Fair','Good','Strong'][pwScore(this.value)]:''};
+af.elements.pw.oninput=updatePasswordFeedback;af.elements.pw2.oninput=updatePasswordMatch;
 var fails=0,lockUntil=0;
 af.onsubmit=function(e){e.preventDefault();var f=af.elements,em=f.em.value.trim().toLowerCase(),pw=f.pw.value,accs=accounts();
 function bad(t){amsg.textContent=t;amsg.className='msg err'}
@@ -270,7 +275,8 @@ if(Date.now()<lockUntil)return bad('Too many attempts. Try again in '+Math.ceil(
 if(pw.length<8)return bad('Password must be at least 8 characters.');
 var done=function(a){fails=0;closeAuth();setAcct(a);if(pendingSell){pendingSell=false;if(a.type!=='shopper')openForm()}};
 if(mode==='register'){var ty=f.ty.value,co=f.co.value.trim();
-if(!co)return bad(ty==='shopper'?'Please enter your name.':'Please enter your company name.');
+if(!ty)return bad('Choose whether you are signing up as a buyer or seller.');
+if(!co)return bad(ty==='shopper'?'Please enter your name.':'Please enter your business name.');
 if(pwScore(pw)<1)return bad('Choose a stronger password: mix upper and lower case, numbers or symbols.');
 if(pw!==f.pw2.value)return bad('Passwords do not match.');
 if(accs[em])return bad('An account with this email already exists.');

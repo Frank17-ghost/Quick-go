@@ -33,11 +33,6 @@ export function SiteHeader() {
             <button className="btn ghost sm" id="cartbtn" type="button">
               Cart <b id="cc">0</b>
             </button>
-            <span className="who" id="who" hidden />
-            <div className="grp" id="out">
-              <button className="btn ghost sm" id="authbtn" type="button">Log in</button>
-              <button className="btn sm" id="signup" type="button">Sign up</button>
-            </div>
             <div className="dd relative" id="inn" hidden>
               <button className="av" id="avb" type="button" aria-haspopup="true" aria-expanded="false">
                 <span className="ini" id="ini" />
@@ -45,7 +40,6 @@ export function SiteHeader() {
               </button>
               <div className="menu" id="amenu" hidden />
             </div>
-            <button className="btn sm" id="sellbtn" type="button" data-sell>Sell</button>
             <button className="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
           </div>
         </nav>
@@ -57,15 +51,10 @@ export function SiteHeader() {
         <a href="#arrivals">New arrivals</a>
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
-        <div className="grp" id="mout">
-          <button className="btn ghost" id="mlogin" type="button">Log in</button>
-          <button className="btn" id="msign" type="button">Sign up</button>
-        </div>
         <div id="min" hidden>
           <button className="lnk" id="mdash" type="button">My dashboard</button>
           <button className="lnk" id="mlogout" type="button">Log out</button>
         </div>
-        <button className="btn" type="button" data-sell>Sell on Quick Go</button>
       </div>
       <div className="catbar wrap mx-auto w-full max-w-[1240px] px-4 sm:px-5" id="catbar" />
     </header>
