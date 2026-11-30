@@ -426,6 +426,18 @@ h2 {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+#offers {
+  scroll-margin-top: 128px;
+}
+
+#offers .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#offers .pcard .im {
+  height: 190px;
+}
+
 .tile {
   @apply rounded-[20px] border border-[#e8e8e8] bg-white p-[22px];
 }
@@ -1135,6 +1147,10 @@ dialog.wide {
 @media (max-width: 760px) {
   section {
     @apply py-9;
+  }
+
+  #offers .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .show {
