@@ -426,6 +426,10 @@ h2 {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+#offers {
+  scroll-margin-top: 128px;
+}
+
 #offers .grid,
 #arrivals .grid,
 #market .grid {

@@ -1,11 +1,19 @@
 export function initializeLegacyPage() {var P=[
 {c:'Food',n:'Mega Stack Burger',d:'Beef, egg, bacon, melted cheddar and fresh greens',i:'/assets/mega-stack-burger.webp'},
-{c:'Clothes',n:'Double Hood Zip Jacket',d:'Warm fleece, wind-resistant, full zip',i:'/assets/double-hood-jacket.webp'},
-{c:'Electronics',n:'Wireless Headphones',d:'On-ear Bluetooth with deep bass',i:'/assets/wireless-headphones.webp'},
+{c:'Food',n:'Grilled Chicken Shawarma',d:'Marinated chicken, crisp greens and garlic sauce in a warm wrap',i:'/assets/chicken-shawarma.png'},
+{c:'Food',n:'Chocolate Lava Cake',d:'Rich chocolate cake with a warm molten center',i:'/assets/chocolate-lava-cake.png'},
+{c:'Clothes',n:'Double Hood Zip Jacket',d:'Warm fleece, wind-resistant, full zip',i:'/assets/double-hood-jacket.webp',featuredOffer:true},
+{c:'Clothes',n:'Everyday Cotton Hoodie',d:'Soft cotton pullover for comfortable everyday wear',i:'/assets/cotton-hoodie.png'},
+{c:'Clothes',n:'Classic Canvas Sneakers',d:'Lightweight low-top sneakers with durable rubber soles',i:'/assets/canvas-sneakers.png'},
+{c:'Electronics',n:'Wireless Headphones',d:'On-ear Bluetooth with deep bass',i:'/assets/wireless-headphones.webp',featuredOffer:true},
 {c:'Electronics',n:'iPhone 14 Pro Case',d:'Clear, shockproof protection',i:'/assets/iphone-14-pro-case.webp'},
+{c:'Electronics',n:'Smart Fitness Band',d:'Lightweight activity tracking with a comfortable silicone strap',i:'/assets/fitness-band.png'},
+{c:'Electronics',n:'Portable Bluetooth Speaker',d:'Compact wireless speaker with rich, room-filling sound',i:'/assets/bluetooth-speaker.png'},
 {c:'Others',n:'Green Dial Watch',d:'Steel case with Jubilee bracelet',i:'/assets/green-dial-watch.webp'},
-{c:'Clothes',n:'Wide-Leg Sweatpants',d:'Soft fleece with a relaxed, wide-leg fit',i:'/assets/wide-leg-sweatpants.jpeg'},
-{c:'Food',n:'Herb-Roasted Turkey',d:'Golden roasted turkey with herbs and citrus',i:'/assets/herb-roasted-turkey.jpeg'}];
+{c:'Others',n:'Ceramic Pour-Over Set',d:'Hand-glazed dripper and carafe for a slower morning brew',i:'/assets/pour-over-set.png'},
+{c:'Others',n:'Leather Card Holder',d:'Slim cognac leather wallet with stitched edges',i:'/assets/leather-card-holder.png'},
+{c:'Clothes',n:'Wide-Leg Sweatpants',d:'Soft fleece with a relaxed, wide-leg fit',i:'/assets/wide-leg-sweatpants.jpeg',featuredOffer:true},
+{c:'Food',n:'Herb-Roasted Turkey',d:'Golden roasted turkey with herbs and citrus',i:'/assets/herb-roasted-turkey.jpeg',featuredOffer:true}];
 var box=document.querySelector('.items'),sec=document.querySelector('.show'),catsUl=document.querySelector('.cats'),
 nm=document.querySelector('.nm'),ds=document.querySelector('.ds'),
 list=P.map(function(p){p.co=p.co||'Quick Go';return p}),n=0,cur=0,els=[],timer,posted=[],me=null,isOwner=false,store=null;
@@ -103,7 +111,7 @@ try{var se=localStorage.getItem(SES);if(se&&accounts()[se])acct=accounts()[se]}c
 if(acct){document.getElementById('who').textContent=acct.co;document.getElementById('authbtn').textContent='Log out'}
 
 /* ---- storefront: catalog, product page, cart, checkout ---- */
-var SP={'Mega Stack Burger':{p:'$8.99'},'Double Hood Zip Jacket':{p:'$39.00',w:'$55.00',sz:['S','M','L','XL'],cl:['Black','Grey']},'Wireless Headphones':{p:'$59.00',w:'$79.00',cl:['Black','White']},'iPhone 14 Pro Case':{p:'$12.00'},'Green Dial Watch':{p:'$149.00'},'Wide-Leg Sweatpants':{p:'$34.00',w:'$45.00',sz:['S','M','L','XL'],cl:['Black']},'Herb-Roasted Turkey':{p:'$34.00',w:'$42.00'}};
+var SP={'Mega Stack Burger':{p:'$8.99'},'Grilled Chicken Shawarma':{p:'$10.50',w:'$12.00'},'Chocolate Lava Cake':{p:'$6.50'},'Double Hood Zip Jacket':{p:'$39.00',w:'$55.00',sz:['S','M','L','XL'],cl:['Black','Grey']},'Everyday Cotton Hoodie':{p:'$32.00',w:'$42.00',sz:['S','M','L','XL'],cl:['Charcoal']},'Classic Canvas Sneakers':{p:'$44.00',w:'$52.00',sz:['7','8','9','10','11'],cl:['Off-white']},'Wireless Headphones':{p:'$59.00',w:'$79.00',cl:['Black','White']},'iPhone 14 Pro Case':{p:'$12.00',w:'$16.00'},'Smart Fitness Band':{p:'$34.00',w:'$42.00'},'Portable Bluetooth Speaker':{p:'$48.00',cl:['Forest green']},'Green Dial Watch':{p:'$149.00'},'Ceramic Pour-Over Set':{p:'$28.00',w:'$35.00'},'Leather Card Holder':{p:'$24.00'},'Wide-Leg Sweatpants':{p:'$34.00',w:'$45.00',sz:['S','M','L','XL'],cl:['Black']},'Herb-Roasted Turkey':{p:'$34.00',w:'$42.00'}};
 P.forEach(function(p,k){var x=SP[p.n]||{};p.id=p.id||'s'+k;p.p=p.p||x.p;p.w=p.w||x.w;p.sz=p.sz||x.sz;p.cl=p.cl||x.cl;p.t=p.t||k});
 var revs={},cart=[],cartDelivery='s',sortf=document.getElementById('sortf'),catbar=document.getElementById('catbar'),pdlg=document.getElementById('pdlg'),pbody=document.getElementById('pbody'),cdlg=document.getElementById('cdlg'),kdlg=document.getElementById('kdlg'),kf=document.getElementById('kf'),pid=null;
 try{revs=JSON.parse(localStorage.getItem('qg_rev')||'{}')}catch(error){console.error('Unable to load saved product reviews.',error)}
@@ -130,7 +138,7 @@ var t=q.value.trim().toLowerCase();
 var items=all().filter(function(p){return(!catf.value||p.c===catf.value)&&(!t||(p.n+' '+p.co+' '+p.d).toLowerCase().indexOf(t)>-1)});
 var s=sortf.value;items.sort(function(a,b){return s==='plh'?(num(a.p)||0)-(num(b.p)||0):s==='phl'?(num(b.p)||0)-(num(a.p)||0):(b.t||0)-(a.t||0)});
 mk.innerHTML='';if(!items.length)mk.appendChild(el('div','empty','No products match yet.'));items.forEach(function(p){mk.appendChild(card(p))});
-fill('offers',all().filter(function(p){return p.w}));
+fill('offers',all().filter(function(p){return p.w&&p.featuredOffer}));
 fill('arrivals',all().slice().sort(function(a,b){return(b.t||0)-(a.t||0)}).slice(0,4));
 renderCatbar();renderCart();renderHdr();
 note.textContent=store==='db'?'Listings are shared with everyone who opens this page.':'Listings are saved on this device only until the page is connected to shared storage.'}
