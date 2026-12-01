@@ -13,7 +13,7 @@
   background: #f4f5ef;
   color: var(--login-ink);
   padding: 28px clamp(22px, 6vw, 88px) 20px;
-  font-family: "DM Sans", "Avenir Next", sans-serif;
+  font-family: "Manrope", "Avenir Next", sans-serif;
 }
 
 .login-shell::before {
@@ -36,10 +36,10 @@
 .login-back span { font-size: 18px; }
 .login-layout { position: relative; z-index: 1; display: grid; width: min(100%, 1120px); flex: 1; grid-template-columns: 1fr minmax(390px, 490px); align-items: center; gap: clamp(48px, 9vw, 130px); margin: 20px auto 34px; }
 .login-story { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 44px 20px 44px 0; }
-.login-eyebrow, .panel-kicker { display: inline-flex; align-items: center; gap: 9px; color: #69766f; font: 700 10px/1.2 "Geist Mono", monospace; letter-spacing: 1.35px; }
+.login-eyebrow, .panel-kicker { display: inline-flex; align-items: center; gap: 9px; color: #69766f; font: 700 10px/1.2 "Manrope", sans-serif; letter-spacing: 1.35px; }
 .login-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #76a264; box-shadow: 0 0 0 4px rgba(118, 162, 100, .14); }
 .login-story h1 { position: relative; z-index: 1; margin: 24px 0 16px; font-size: clamp(58px, 7vw, 94px); line-height: .94; letter-spacing: -6px; }
-.login-story h1 em { color: #eb5c35; font-family: Georgia, serif; font-weight: 500; }
+.login-story h1 em { color: #eb5c35; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
 .login-story > p { position: relative; z-index: 1; max-width: 380px; margin: 0; color: var(--login-muted); font-size: 16px; line-height: 1.7; }
 .login-proof { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; margin-top: 43px; color: var(--login-muted); font-size: 12px; line-height: 1.6; }
 .login-proof strong { color: var(--login-ink); font-weight: 700; }
@@ -84,7 +84,7 @@
 .login-switch { margin: 20px 0 0; color: var(--login-muted); text-align: center; font-size: 12px; }
 .login-switch a, .login-terms a { color: #4d7048; font-weight: 700; }
 .login-terms { margin: 17px 0 0; color: #8b968f; text-align: center; font-size: 10px; }
-.login-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; color: #89938c; font: 10px "Geist Mono", monospace; letter-spacing: .2px; }
+.login-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; color: #89938c; font: 10px "Manrope", sans-serif; letter-spacing: .2px; }
 .login-shell a:focus-visible, .login-shell button:focus-visible { outline: 3px solid #91ab6d; outline-offset: 3px; }
 
 @media (max-width: 800px) {
@@ -370,6 +370,13 @@ button:disabled {
 
 h1 {
   @apply mb-4 text-[clamp(34px,6vw,56px)] font-extrabold leading-[1.08] tracking-[-1.5px];
+}
+
+.hero h1 em {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .lead {
