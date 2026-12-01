@@ -42,7 +42,6 @@ export function LoginPage() {
     <main className="login-shell">
       <a href="/" className="login-brand" aria-label="Quick Go home">
         <img src="/assets/logo.webp" alt="Quick Go" />
-        <span>Quick Go</span>
       </a>
       <a href="/" className="login-back"><span aria-hidden="true">←</span> Back to marketplace</a>
 
