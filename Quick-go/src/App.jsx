@@ -7,15 +7,18 @@ import { Marketplace } from './components/Marketplace.jsx'
 import { ProductDialogs } from './components/ProductDialogs.jsx'
 import { SiteFooter } from './components/SiteFooter.jsx'
 import { LoginPage } from './components/LoginPage.jsx'
+import { TrackingPage } from './components/TrackingPage.jsx'
 
 export default function App() {
   const isLoginPage = window.location.pathname === '/login'
   const isCartPage = window.location.pathname === '/cart'
+  const isTrackingPage = window.location.pathname === '/tracking'
   useEffect(() => {
-    if (!isLoginPage) initializeLegacyPage()
-  }, [isLoginPage])
+    if (!isLoginPage && !isTrackingPage) initializeLegacyPage()
+  }, [isLoginPage, isTrackingPage])
 
   if (isLoginPage) return <LoginPage />
+  if (isTrackingPage) return <TrackingPage />
 
   if (isCartPage) {
     return (

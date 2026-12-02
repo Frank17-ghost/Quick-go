@@ -105,7 +105,8 @@ export function ProductDialogs({ cartPage = false }) {
           <h2>Thank you!</h2>
           <p id="kmsg" />
           <div className="acts">
-            <button className="btn" id="kclose" type="button">Continue shopping</button>
+            <a className="btn" id="ktrack" href="/tracking">Track order</a>
+            <button className="btn ghost" id="kclose" type="button">Continue shopping</button>
           </div>
         </div>
       </dialog>

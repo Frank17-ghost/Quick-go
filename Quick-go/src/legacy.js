@@ -201,7 +201,7 @@ kf.onsubmit=function(e){e.preventDefault();var f=kf.elements,t=totals(),id='QG-'
 var ord={id:id,items:cart.slice(),total:t.tot,pay:f.py.value,ts:Date.now(),ship:{nm:f.nm.value,ph:f.ph.value,em:f.em.value,ad:f.ad.value,ci:f.ci.value,dl:f.dl.value}};
 try{var os=JSON.parse(localStorage.getItem('qg_orders')||'[]');os.push(ord);localStorage.setItem('qg_orders',JSON.stringify(os))}catch(error){console.error('Unable to save the completed order locally.',error)}
 cart=[];saveCart();kf.hidden=true;document.getElementById('kdone').hidden=false;
-document.getElementById('kmsg').textContent='Order '+id+' received. Total '+money(t.tot)+', payment by '+f.py.value+'. This demo does not take payment or notify sellers yet.'};
+document.getElementById('kmsg').textContent='Order '+id+' received. Total '+money(t.tot)+', payment by '+f.py.value+'. This demo does not take payment or notify sellers yet.';document.getElementById('ktrack').href='/tracking?order='+encodeURIComponent(id)};
 /* posting with sizes, colors, sale price */
 fm.onsubmit=function(e){e.preventDefault();var f=fm.elements,cat=f.c.value==='+ New category'?f.nc.value.trim():f.c.value;
 function bad(t){msg.textContent=t;msg.className='msg err'}

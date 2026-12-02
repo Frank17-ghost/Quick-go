@@ -36,10 +36,10 @@ export function Hero() {
         <p className="lead mb-6 max-w-[30rem] text-lg text-[#6b625b]">
           Shop products from local companies, or list your own and reach customers instantly — delivered by trusted local couriers.
         </p>
-        <div className="track flex max-w-[460px] gap-2 rounded-full border border-[#e8e8e8] bg-white p-1.5">
-          <input aria-label="Tracking number" placeholder="Enter tracking number" />
-          <button className="btn" type="button">Track</button>
-        </div>
+        <form className="track flex max-w-[460px] gap-2 rounded-full border border-[#e8e8e8] bg-white p-1.5" action="/tracking" method="get">
+          <input aria-label="Tracking number" name="order" placeholder="Enter tracking number" />
+          <button className="btn" type="submit">Track</button>
+        </form>
         <div className="stats mt-7 flex flex-wrap gap-7 text-sm text-[#6b625b]">
           <div><b>30 min</b>avg. delivery</div>
           <div><b>Open</b>to any company</div>
