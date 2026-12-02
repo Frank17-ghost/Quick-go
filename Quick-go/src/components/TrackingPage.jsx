@@ -11,23 +11,15 @@ function findDemoOrder(number) {
   }
 }
 
-function TrackingMap({ order }) {
-  const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
-  const address = [order?.ship?.ad, order?.ship?.ci].filter(Boolean).join(', ')
-  const mapUrl = key && address ? `https://www.google.com/maps/embed/v1/place?${new URLSearchParams({ key, q: address })}` : null
-
+function TrackingMap() {
   return (
     <section className="tracking-map-card" aria-labelledby="map-title">
       <div className="tracking-card-heading">
-        <div><span className="tracking-kicker">YOUR DELIVERY</span><h2 id="map-title">Delivery map</h2></div>
-        <span className="tracking-map-label">{mapUrl ? 'GOOGLE MAPS' : 'DEMO MAP'}</span>
+        <div><span className="tracking-kicker">EXPLORE A ROUTE</span><h2 id="map-title">Delivery map</h2></div>
+        <span className="tracking-map-label">ROUTE PLANNER</span>
       </div>
-      <div className="tracking-map">
-        {mapUrl ? (
-          <iframe title="Delivery address on Google Maps" src={mapUrl} referrerPolicy="strict-origin-when-cross-origin" loading="lazy" allowFullScreen />
-        ) : <DemoTrackingMap />}
-      </div>
-      <div className="tracking-map-caption"><span className="tracking-caption-dot" />{mapUrl ? 'Showing your delivery address, not a live courier location.' : 'Example only: the route and courier do not show your actual delivery.'}</div>
+      <div className="tracking-map"><DemoTrackingMap /></div>
+      <div className="tracking-map-caption"><span className="tracking-caption-dot" />Routes use real roads, but are not connected to your order or a live courier.</div>
     </section>
   )
 }
@@ -65,13 +57,13 @@ export function TrackingPage() {
               <div className="tracking-card-heading"><div><span className="tracking-kicker">ORDER STATUS</span><h2 id="status-title">{order ? order.id : showExample ? 'Example delivery' : 'The journey so far'}</h2></div><span className="tracking-status-pill">{order ? 'Received' : showExample ? 'Demo · On the way' : 'Awaiting order'}</span></div>
               <div className="tracking-timeline">
                 <div className={`tracking-step ${order ? 'is-current' : ''}`}><span className="tracking-step-dot" /><div><strong>Order received</strong><p>{order ? `Placed ${new Date(order.ts).toLocaleDateString()}` : showExample ? 'Example order confirmed.' : 'Your order confirmation will appear here.'}</p></div></div>
-                <div className={`tracking-step ${showExample ? 'is-current' : ''}`}><span className="tracking-step-dot" /><div><strong>On the way</strong><p>{showExample ? 'Explore the sample courier route on the map.' : 'Courier updates are not connected yet.'}</p></div></div>
+                <div className={`tracking-step ${showExample ? 'is-current' : ''}`}><span className="tracking-step-dot" /><div><strong>On the way</strong><p>{showExample ? 'Use the map to explore a real driving route.' : 'Courier updates are not connected yet.'}</p></div></div>
                 <div className="tracking-step"><span className="tracking-step-dot" /><div><strong>Delivered</strong><p>Delivery confirmation will appear here.</p></div></div>
               </div>
               {order ? <div className="tracking-demo-note">This is a demo order saved on this device. No payment is taken and sellers are not notified.</div> : showExample && <div className="tracking-demo-note">This is an example delivery, not a real order. Live courier tracking is not connected.</div>}
             </section>
           </div>
-          <TrackingMap order={order} />
+          <TrackingMap />
         </div>
         <div className="tracking-help"><div><strong>Need a little help?</strong><p>Check the order number in your confirmation and try again.</p></div><a href="/">Continue shopping <span aria-hidden="true">↗</span></a></div>
       </main>
