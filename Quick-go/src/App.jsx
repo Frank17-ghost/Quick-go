@@ -14,7 +14,7 @@ export default function App() {
   const isCartPage = window.location.pathname === '/cart'
   const isTrackingPage = window.location.pathname === '/tracking'
   useEffect(() => {
-    if (!isLoginPage && !isTrackingPage) initializeLegacyPage()
+    if (!isLoginPage && !isTrackingPage) return initializeLegacyPage()
   }, [isLoginPage, isTrackingPage])
 
   if (isLoginPage) return <LoginPage />

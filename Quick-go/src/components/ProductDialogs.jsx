@@ -66,8 +66,8 @@ export function ProductDialogs({ cartPage = false }) {
             <h3>Contact information</h3>
             <label>Full name<input name="nm" required maxLength="60" autoComplete="name" /></label>
             <div className="row">
-              <label>Phone<input name="ph" type="tel" required autoComplete="tel" /></label>
-              <label>Email<input name="em" type="email" required autoComplete="email" /></label>
+              <label>Phone<input name="ph" type="tel" required maxLength="40" autoComplete="tel" /></label>
+              <label>Email<input name="em" type="email" required maxLength="254" autoComplete="email" /></label>
             </div>
             <h3>Delivery address</h3>
             <label>Street address<input name="ad" required maxLength="120" autoComplete="street-address" placeholder="House number and street" /></label>
@@ -95,9 +95,10 @@ export function ProductDialogs({ cartPage = false }) {
             <div id="ksum" />
             <p className="cart-shipping-note">Your order total updates when you change delivery or apply a promo code.</p>
           </aside>
+          <p className="note" id="checkout-message" role="status" aria-live="polite" />
           <div className="acts checkout-actions">
             <button className="btn ghost" id="kx" type="button">Back to cart</button>
-            <button className="btn" type="submit">Place order</button>
+            <button className="btn" id="kgo" type="submit">Place order</button>
           </div>
           <p className="note checkout-note">Demo checkout: no payment is taken and sellers are not notified yet.</p>
         </form>
@@ -109,28 +110,6 @@ export function ProductDialogs({ cartPage = false }) {
             <button className="btn ghost" id="kclose" type="button">Continue shopping</button>
           </div>
         </div>
-      </dialog>
-      <dialog id="adlg">
-        <form className="fm" id="af">
-          <h2 id="at">Log in</h2>
-          <div className="seg" id="atype" hidden>
-            <label><input type="radio" name="ty" value="seller" defaultChecked /> Company (sell)</label>
-            <label><input type="radio" name="ty" value="shopper" /> Shopper (buy)</label>
-          </div>
-          <label id="aco" hidden>Company name<input name="co" maxLength="60" autoComplete="organization" /></label>
-          <label>Email<input name="em" type="email" required autoComplete="email" /></label>
-          <label>Password<input name="pw" type="password" required minLength="8" autoComplete="current-password" /></label>
-          <label id="apw2" hidden>Confirm password<input name="pw2" type="password" autoComplete="new-password" /></label>
-          <small id="pwm" className="note" />
-          <label className="chk"><input type="checkbox" id="showpw" /> Show password</label>
-          <div className="msg" id="amsg" />
-          <div className="acts">
-            <button className="btn ghost" id="acancel" type="button">Cancel</button>
-            <button className="btn ghost" id="aswitch" type="button">Create account</button>
-            <button className="btn" id="ago" type="submit">Log in</button>
-          </div>
-          <p className="note">Demo accounts are stored on this device only.</p>
-        </form>
       </dialog>
       <dialog id="dlg">
         <form className="fm" id="fm" method="dialog">
