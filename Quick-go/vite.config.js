@@ -7,6 +7,7 @@ import { defineConfig, loadEnv } from 'vite'
 export default defineConfig(({ mode }) => ({
   define: {
     'import.meta.env.VITE_FIREBASE_API_KEY': JSON.stringify(loadEnv(mode, process.cwd(), '').apiKey || ''),
+    'import.meta.env.VITE_GOOGLE_MAPS_API_KEY': JSON.stringify(loadEnv(mode, process.cwd(), '').GCP_API_KEY || ''),
   },
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
