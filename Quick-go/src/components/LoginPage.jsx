@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile } from 'firebase/auth'
+import { auth } from '../firebase.js'
 
 const roles = [
   { id: 'buyer', title: 'I’m here to shop', detail: 'Discover finds from local sellers', icon: '↗' },
@@ -10,6 +12,7 @@ export function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(new URLSearchParams(window.location.search).get('mode') === 'signup')
   const [showPassword, setShowPassword] = useState(false)
   const [notice, setNotice] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
     document.title = `${isSignUp ? 'Create your account' : 'Log in'} · Quick Go`
@@ -33,9 +36,116 @@ export function LoginPage() {
     window.history.replaceState(null, '', `/login${query.size ? `?${query.toString()}` : ''}`)
   }
 
-  function handleSubmit(event) {
+  function getAccounts() {
+    try {
+      const accounts = JSON.parse(localStorage.getItem('qg_accounts') || '{}')
+      return accounts && typeof accounts === 'object' && !Array.isArray(accounts) ? accounts : {}
+    } catch {
+      return {}
+    }
+  }
+
+  function cacheAccount(user, type, name) {
+    try {
+      const accounts = getAccounts()
+      accounts[user.email] = {
+        id: user.uid,
+        em: user.email,
+        co: user.displayName || name || user.email,
+        type,
+      }
+      localStorage.setItem('qg_accounts', JSON.stringify(accounts))
+      localStorage.setItem('qg_session', user.email)
+    } catch (error) {
+      console.error('Unable to cache the signed-in profile.', error)
+    }
+  }
+
+  function authErrorMessage(error) {
+    switch (error?.code) {
+      case 'auth/email-already-in-use':
+        return 'An account with this email already exists. Try logging in instead.'
+      case 'auth/invalid-credential':
+      case 'auth/user-not-found':
+      case 'auth/wrong-password':
+        return 'Incorrect email or password.'
+      case 'auth/invalid-email':
+        return 'Enter a valid email address.'
+      case 'auth/weak-password':
+        return 'Choose a stronger password with at least 8 characters.'
+      case 'auth/too-many-requests':
+        return 'Too many attempts. Please wait a moment and try again.'
+      case 'auth/network-request-failed':
+        return 'Unable to reach the sign-in service. Check your internet connection and try again.'
+      case 'auth/operation-not-allowed':
+        return 'Email and password sign-in is not enabled for this Firebase project.'
+      case 'auth/unauthorized-domain':
+        return 'This website domain is not authorized in Firebase Authentication. Add it under Authentication settings > Authorized domains.'
+      default:
+        return error instanceof Error ? error.message : 'Unable to sign in. Please try again.'
+    }
+  }
+
+  async function handleSubmit(event) {
     event.preventDefault()
-    setNotice('Secure sign-in is not connected yet. Your details were not sent or saved. Connect an authentication provider to enable accounts.')
+    if (isSubmitting) return
+
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('name') || '').trim()
+    const email = String(form.get('email') || '').trim().toLowerCase()
+    const password = String(form.get('password') || '')
+
+    setNotice('')
+
+    if (password.length < 8) {
+      setNotice('Password must be at least 8 characters.')
+      return
+    }
+
+    setIsSubmitting(true)
+
+    try {
+      if (isSignUp) {
+        if (!name) {
+          setNotice(role === 'seller' ? 'Please enter your business name.' : 'Please enter your name.')
+          return
+        }
+
+        const credential = await createUserWithEmailAndPassword(auth, email, password)
+        await updateProfile(credential.user, { displayName: name })
+        cacheAccount(credential.user, role === 'seller' ? 'company' : 'shopper', name)
+      } else {
+        const credential = await signInWithEmailAndPassword(auth, email, password)
+        const account = getAccounts()[credential.user.email]
+        const type = account?.id === credential.user.uid ? account.type : 'shopper'
+        cacheAccount(credential.user, type, account?.co)
+      }
+
+      window.location.assign('/')
+    } catch (error) {
+      setNotice(authErrorMessage(error))
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  async function handlePasswordReset() {
+    const email = document.querySelector('input[name="email"]')?.value.trim().toLowerCase()
+    if (!email) {
+      setNotice('Enter your email address first, then select “Forgot password?”.')
+      return
+    }
+
+    setIsSubmitting(true)
+    setNotice('')
+    try {
+      await sendPasswordResetEmail(auth, email)
+      setNotice('If an account exists for that email, a password reset link has been sent.')
+    } catch (error) {
+      setNotice(authErrorMessage(error))
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -82,9 +192,9 @@ export function LoginPage() {
             {isSignUp && <label className="login-field"><span>{role === 'seller' ? 'Business name' : 'Your name'}</span><input name="name" autoComplete="name" placeholder={role === 'seller' ? 'Your shop name' : 'How should we call you?'} required /></label>}
             <label className="login-field"><span>Email address</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
             <label className="login-field"><span>Password</span><span className="password-wrap"><input name="password" type={showPassword ? 'text' : 'password'} autoComplete={isSignUp ? 'new-password' : 'current-password'} placeholder="Enter your password" minLength="8" required /><button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? 'Hide' : 'Show'}</button></span></label>
-            {!isSignUp && <a className="forgot-link" href="mailto:support@quickgo.example?subject=Password%20help">Forgot password?</a>}
+            {!isSignUp && <button className="forgot-link" type="button" onClick={handlePasswordReset} disabled={isSubmitting}>Forgot password?</button>}
             {notice && <p className="login-notice" role="status">{notice}</p>}
-            <button className="login-submit" type="submit">{isSignUp ? 'Create account' : 'Log in'} <span aria-hidden="true">↗</span></button>
+            <button className="login-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Please wait…' : isSignUp ? 'Create account' : 'Log in'} <span aria-hidden="true">↗</span></button>
           </form>
 
           <p className="login-switch">{isSignUp ? 'Already part of Quick Go?' : 'New to Quick Go?'} <a href={`/login${isSignUp ? '' : '?mode=signup'}`} onClick={switchMode}>{isSignUp ? 'Log in' : 'Create an account'}</a></p>

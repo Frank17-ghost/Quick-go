@@ -1,3 +1,6 @@
+import { onAuthStateChanged, signOut } from 'firebase/auth'
+import { auth } from './firebase.js'
+
 export function initializeLegacyPage() {var P=[
 {c:'Food',n:'Mega Stack Burger',d:'Beef, egg, bacon, melted cheddar and fresh greens',i:'/assets/mega-stack-burger.webp'},
 {c:'Food',n:'Grilled Chicken Shawarma',d:'Marinated chicken, crisp greens and garlic sauce in a warm wrap',i:'/assets/chicken-shawarma.png'},
@@ -107,9 +110,6 @@ var salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
 hash(pw,salt).then(function(h){var a={id:'a'+Math.random().toString(36).slice(2,10),em:em,co:co,salt:salt,h:h};accs[em]=a;saveAccounts(accs);done(a)})}
 else{var a=accs[em];if(!a)return bad('No account found for that email.');
 hash(pw,a.salt).then(function(h){if(h!==a.h)return bad('Incorrect password.');done(a)})}};
-try{var se=localStorage.getItem(SES);if(se&&accounts()[se])acct=accounts()[se]}catch(error){console.error('Unable to read the saved account session.',error)}
-if(acct){document.getElementById('who').textContent=acct.co;document.getElementById('authbtn').textContent='Log out'}
-
 /* ---- storefront: catalog, product page, cart, checkout ---- */
 var SP={'Mega Stack Burger':{p:'$8.99'},'Grilled Chicken Shawarma':{p:'$10.50',w:'$12.00'},'Chocolate Lava Cake':{p:'$6.50'},'Double Hood Zip Jacket':{p:'$39.00',w:'$55.00',sz:['S','M','L','XL'],cl:['Black','Grey']},'Everyday Cotton Hoodie':{p:'$32.00',w:'$42.00',sz:['S','M','L','XL'],cl:['Charcoal']},'Classic Canvas Sneakers':{p:'$44.00',w:'$52.00',sz:['7','8','9','10','11'],cl:['Off-white']},'Wireless Headphones':{p:'$59.00',w:'$79.00',cl:['Black','White']},'iPhone 14 Pro Case':{p:'$12.00',w:'$16.00'},'Smart Fitness Band':{p:'$34.00',w:'$42.00'},'Portable Bluetooth Speaker':{p:'$48.00',cl:['Forest green']},'Green Dial Watch':{p:'$149.00'},'Ceramic Pour-Over Set':{p:'$28.00',w:'$35.00'},'Leather Card Holder':{p:'$24.00'},'Wide-Leg Sweatpants':{p:'$34.00',w:'$45.00',sz:['S','M','L','XL'],cl:['Black']},'Herb-Roasted Turkey':{p:'$34.00',w:'$42.00'}};
 P.forEach(function(p,k){var x=SP[p.n]||{};p.id=p.id||'s'+k;p.p=p.p||x.p;p.w=p.w||x.w;p.sz=p.sz||x.sz;p.cl=p.cl||x.cl;p.t=p.t||k});
@@ -229,7 +229,10 @@ $('out').hidden=!!a;$('inn').hidden=!a;$('min').hidden=!a;$('mout').hidden=!!a;
 if(a){$('ini').textContent=ini(a.co);$('an').textContent=a.co;var m=$('amenu');m.innerHTML='';var h=el('div','mh');h.appendChild(el('b',null,a.co));h.appendChild(el('small',null,a.em+' · '+(a.type==='shopper'?'Shopper':'Company account')));m.appendChild(h);
 m.appendChild(mi('My dashboard',openDash));if(a.type!=='shopper')m.appendChild(mi('Post a product',openForm));m.appendChild(mi('My cart',openCart));m.appendChild(mi('Log out',function(){setAcct(null)}))}
 var cm=$('catmenu');cm.innerHTML='';cm.appendChild(mi('All products',function(){toMarket('')}));cats().forEach(function(c){cm.appendChild(mi(c,function(){toMarket(c)}))})}
-function setAcct(a){acct=a;try{if(a)localStorage.setItem(SES,a.em);else localStorage.removeItem(SES)}catch(error){console.error('Unable to update the saved account session.',error)}renderMarket()}
+function setAcct(a){acct=a;try{if(a)localStorage.setItem(SES,a.em);else localStorage.removeItem(SES)}catch(error){console.error('Unable to update the saved account session.',error)}if(!a&&auth.currentUser)signOut(auth).catch(function(error){console.error('Unable to sign out of Firebase Authentication.',error)});renderMarket()}
+var unsubscribeAuth=onAuthStateChanged(auth,function(user){if(!user){if(acct)setAcct(null);return}
+var saved=accounts()[user.email]||{},account={id:user.uid,em:user.email,co:user.displayName||saved.co||user.email,type:saved.id===user.uid&&saved.type==='company'?'company':'shopper'};
+var allAccounts=accounts();allAccounts[user.email]=account;saveAccounts(allAccounts);setAcct(account)});
 $('avb').onclick=function(e){e.stopPropagation();var o=$('amenu').hidden;hideMenus();$('amenu').hidden=!o;this.setAttribute('aria-expanded',String(o))};
 $('catbtn').onclick=function(e){e.stopPropagation();var o=$('catmenu').hidden;hideMenus();$('catmenu').hidden=!o;this.setAttribute('aria-expanded',String(o))};
 var handleDocumentClick=function(e){if(!e.target.closest('.menu,.av,.lnk2,.sw'))hideMenus()};
@@ -287,5 +290,5 @@ hash(pw,salt).then(function(h){var a={id:'a'+Math.random().toString(36).slice(2,
 else{var a=accs[em];var chk=a?hash(pw,a.salt):Promise.resolve(null);
 chk.then(function(h){if(!a||h!==a.h){if(++fails>=5){lockUntil=Date.now()+30000;fails=0}return bad('Incorrect email or password.')}done(a)})}};
 build();if(window.location.pathname==='/cart')renderCart();
-return function cleanup() { clearInterval(timer); document.removeEventListener('click', handleDocumentClick); document.removeEventListener('keydown', handleDocumentKeydown); delete window.__rr; };
+return function cleanup() { clearInterval(timer); unsubscribeAuth(); document.removeEventListener('click', handleDocumentClick); document.removeEventListener('keydown', handleDocumentKeydown); delete window.__rr; };
 }

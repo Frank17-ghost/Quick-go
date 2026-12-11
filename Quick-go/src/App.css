@@ -76,7 +76,8 @@
 .password-wrap { position: relative; display: block; }
 .password-wrap input { padding-right: 60px; }
 .password-toggle { position: absolute; top: 50%; right: 12px; border: 0; background: transparent; color: #718072; font-size: 11px; font-weight: 700; transform: translateY(-50%); cursor: pointer; }
-.forgot-link { justify-self: end; margin-top: -7px; color: #536f4d; font-size: 11px; font-weight: 700; }
+.forgot-link { justify-self: end; margin-top: -7px; padding: 0; border: 0; background: transparent; color: #536f4d; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.forgot-link:disabled { cursor: wait; opacity: .65; }
 .login-submit { display: flex; min-height: 52px; align-items: center; justify-content: space-between; margin-top: 3px; padding: 0 18px 0 20px; border: 0; border-radius: 12px; background: #19241f; color: white; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
 .login-submit:hover { transform: translateY(-1px); background: #34483c; }
 .login-submit span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: var(--login-green); color: #1a261d; font-size: 17px; }
